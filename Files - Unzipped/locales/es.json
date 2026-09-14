@@ -20,6 +20,9 @@
   "settings.perChatSettings.tip": "Hace que Summaryception use una configuración individual para cada chat.",
   "settings.defaultsInfo.text": "Configuración predeterminada — se usa como base para cada chat cuando la configuración por chat está habilitada, o como configuración global cuando está deshabilitada.",
   "settings.enabled.label": "Habilitar Resumen",
+  "settings.noGhostImported.label": "No Ocultar Turnos Importados",
+  "settings.noGhostImported.desc": "Los fragmentos importados se inyectan, pero no afectan a los turnos ni a los lotes (igual que los Fragmentos Personalizados)",
+  "settings.noGhostImported.tip": "Los fragmentos importados se inyectan, pero no afectan a los turnos ni a los lotes (igual que los Fragmentos Personalizados)",
   "settings.pauseSummarization.label": "Pausar Resumen",
   "settings.disableGhosting.label": "Deshabilitar Ocultamiento",
   "settings.noSummarizeVerbatim.label": "No Resumir la Ventana Textual",
@@ -46,5 +49,7 @@
   "settings.secondaryPromptPreset.heavy": "Intenso",
   "settings.secondaryPromptPreset.custom": "Personalizado",
   "settings.customPrompt.label": "Prompt Personalizado Predeterminado",
-  "settings.secondaryPrompt.label": "Jailbreak Personalizado Predeterminado"
+  "settings.secondaryPrompt.label": "Jailbreak Personalizado Predeterminado",
+  "releaseNotes.5_9_5": "- Los **Fragmentos Importados** muestran una insignia **importado** en el panel y están protegidos contra eliminación por reparación\n- **Importar**: botón **Cargar archivo** añadido\n- **Importar**: los mensajes ahora se ocultan según el número de fragmentos importados en todas las capas\n- Eliminar un fragmento ahora también lo elimina del archivo",
+  "settings.iphoneMode.label": "Modo iPhone"
 }

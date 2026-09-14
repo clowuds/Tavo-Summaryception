@@ -20,6 +20,9 @@
   "settings.perChatSettings.tip": "使 Summaryception 为每个聊天使用独立配置。",
   "settings.defaultsInfo.text": "默认设置 — 在启用按聊天配置时作为每个聊天的基准配置，在禁用时作为全局配置。",
   "settings.enabled.label": "启用摘要",
+  "settings.noGhostImported.label": "不隐藏导入的轮次",
+  "settings.noGhostImported.desc": "导入的片段会被注入，但不影响轮次或批次计数（与自定义片段相同）",
+  "settings.noGhostImported.tip": "导入的片段会被注入，但不影响轮次或批次计数（与自定义片段相同）",
   "settings.pauseSummarization.label": "暂停摘要",
   "settings.disableGhosting.label": "禁用消息隐藏",
   "settings.noSummarizeVerbatim.label": "不摘要原文窗口",
@@ -46,5 +49,7 @@
   "settings.secondaryPromptPreset.heavy": "强度",
   "settings.secondaryPromptPreset.custom": "自定义",
   "settings.customPrompt.label": "默认自定义提示词",
-  "settings.secondaryPrompt.label": "默认自定义越狱提示词"
+  "settings.secondaryPrompt.label": "默认自定义越狱提示词",
+  "releaseNotes.5_9_5": "- **导入的片段**在面板中显示**已导入**标识，并防止修复时被删除\n- **导入**：新增**加载文件**按钮\n- **导入**：消息现在根据所有层中导入片段的数量进行隐藏\n- 删除片段时现在同时从存档中移除",
+  "settings.iphoneMode.label": "iPhone 模式"
 }
