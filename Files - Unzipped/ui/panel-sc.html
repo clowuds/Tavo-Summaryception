@@ -167,7 +167,7 @@ Core algorithm:
     border-radius: 12px;
     box-shadow: 0 0 6px rgba(var(--sc-accent01), 0.15);
     width: clamp(0px, 100vw, 560px);
-    height: clamp(0px, 90vh, 1100px);
+    height: calc(95vh - 80px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -179,6 +179,15 @@ Core algorithm:
   #sc-overlay.is-open .sc-panel {
     transform: scale(1) translateY(0);
     opacity: 1;
+  }
+
+  /* ── iPhone mode: overrides the fixed 95vh/80px sizing ── */
+  #sc-overlay.cm-iphone-mode {
+    align-items: flex-start !important;
+  }
+  #sc-overlay.cm-iphone-mode .sc-panel {
+    height: calc(100vh - 180px) !important;
+    margin-top: 100px !important;
   }
 
   #sc-overlay .sc-header {
@@ -483,6 +492,12 @@ Core algorithm:
     margin-bottom: 4px;
     padding-bottom: 2px;
     border-bottom: 1px solid rgba(var(--sc-white), 0.075);
+  }
+  #sc-overlay .sc-snippet-layer-title.sc-inline-header .sc-inline-arrow {
+    font-size: 14px;
+  }
+  #sc-overlay .sc-snippet-layer-body.sc-inline-body.is-open {
+    margin-top: 0;
   }
   #sc-overlay .sc-snippet {
     display: flex;
@@ -1878,7 +1893,273 @@ Core algorithm:
     border-top: 1px solid rgba(var(--sc-white), 0.1);
   }
 
-  /* ── Short-screen mode (textarea focused) ── */
+  /* ===== Archive Modal ===== */
+  #sc-archive-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background: rgba(var(--sc-dark), 0.97);
+    display: none;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  #sc-archive-modal.is-open {
+    display: flex;
+  }
+  #sc-archive-modal .sc-arch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(var(--sc-white), 0.1);
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+  #sc-archive-modal .sc-arch-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(var(--sc-accent02), 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  #sc-archive-modal .sc-arch-title .sc-gicon {
+    font-size: 18px;
+    color: rgba(var(--sc-accent01), 1);
+  }
+  #sc-archive-modal .sc-arch-count {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(var(--sc-white), 0.45);
+    margin-left: 4px;
+  }
+  #sc-archive-modal .sc-arch-close {
+    background: transparent;
+    border: 0;
+    color: rgba(var(--sc-white), 0.5);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    flex: 0 0 auto;
+  }
+  #sc-archive-modal .sc-arch-close:hover {
+    color: rgba(var(--sc-white), 1);
+  }
+  #sc-archive-modal .sc-arch-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(var(--sc-white), 0.06);
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+  }
+  #sc-archive-modal .sc-arch-filter-pills {
+    display: flex;
+    gap: 4px;
+  }
+  #sc-archive-modal .sc-arch-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid rgba(var(--sc-accent01), 0.2);
+    background: rgba(var(--sc-accent01), 0.05);
+    color: rgba(var(--sc-white), 0.5);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  #sc-archive-modal .sc-arch-pill:hover {
+    border-color: rgba(var(--sc-accent01), 0.5);
+    color: rgba(var(--sc-white), 0.8);
+  }
+  #sc-archive-modal .sc-arch-pill.active {
+    background: rgba(var(--sc-accent01), 0.15);
+    border-color: rgba(var(--sc-accent01), 1);
+    color: rgba(var(--sc-accent02), 1);
+  }
+  #sc-archive-modal .sc-arch-sort-btn {
+    margin-left: auto;
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid rgba(var(--sc-accent01), 0.2);
+    border-radius: 999px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(var(--sc-white), 0.5);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  #sc-archive-modal .sc-arch-sort-btn .sc-gicon { font-size: 16px; }
+  #sc-archive-modal .sc-arch-sort-btn:hover {
+    border-color: rgba(var(--sc-accent01), 0.5);
+    color: rgba(var(--sc-white), 0.8);
+  }
+  #sc-archive-modal .sc-arch-sort-btn.is-desc {
+    border-color: rgba(var(--sc-accent01), 0.5);
+    color: rgba(var(--sc-accent02), 1);
+  }
+  #sc-archive-modal .sc-arch-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--sc-accent01), 0.25) transparent;
+    min-height: 0;
+  }
+  #sc-archive-modal .sc-arch-body::-webkit-scrollbar { width: 4px; }
+  #sc-archive-modal .sc-arch-body::-webkit-scrollbar-track { background: transparent; }
+  #sc-archive-modal .sc-arch-body::-webkit-scrollbar-thumb { background: rgba(var(--sc-accent01), 0.25); border-radius: 2px; }
+  #sc-archive-modal .sc-arch-entry {
+    border-radius: 7px;
+    border: 1px solid rgba(var(--sc-white), 0.07);
+    background: rgba(var(--sc-white), 0.025);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  #sc-archive-modal .sc-arch-entry-text {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: rgba(var(--sc-white), 0.82);
+    word-break: break-word;
+  }
+  #sc-archive-modal .sc-arch-entry-edit {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(var(--sc-black), 0.4);
+    border: 1px solid rgba(var(--sc-accent01), 0.35);
+    border-radius: 4px;
+    color: rgba(var(--sc-white), 0.9);
+    padding: 5px 7px;
+    font-family: inherit;
+    font-size: 11.5px;
+    line-height: 1.45;
+    resize: none;
+    min-height: 3lh;
+    max-height: 10lh;
+  }
+  #sc-archive-modal .sc-arch-entry-edit:focus { outline: none; border-color: rgba(var(--sc-accent01), 1); }
+  #sc-archive-modal .sc-arch-tag-edit {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(var(--sc-black), 0.3);
+    border: 1px solid rgba(var(--sc-white), 0.12);
+    border-radius: 4px;
+    color: rgba(var(--sc-white), 0.75);
+    padding: 4px 7px;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.45;
+    resize: none;
+    min-height: 1.45em;
+    max-height: 10lh;
+  }
+  #sc-archive-modal .sc-arch-tag-edit:focus { outline: none; border-color: rgba(var(--sc-accent01), 0.7); }
+  #sc-archive-modal .sc-arch-entry-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #sc-archive-modal .sc-arch-entry-meta {
+    font-size: 9.5px;
+    color: rgba(var(--sc-white), 0.3);
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #sc-archive-modal .sc-arch-entry-actions {
+    display: flex;
+    gap: 2px;
+    flex: 0 0 auto;
+  }
+  #sc-archive-modal .sc-arch-btn {
+    background: transparent;
+    border: 0;
+    color: rgba(var(--sc-white), 0.35);
+    font-size: 17px;
+    cursor: pointer;
+    padding: 2px 3px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: color 0.15s, background 0.15s;
+  }
+  #sc-archive-modal .sc-arch-btn:hover {
+    color: rgba(var(--sc-accent02), 1);
+    background: rgba(var(--sc-accent01), 0.1);
+  }
+  #sc-archive-modal .sc-arch-btn.del:hover {
+    color: rgba(var(--sc-danger-text), 1);
+    background: rgba(var(--sc-danger-bg), 0.12);
+  }
+  #sc-archive-modal .sc-arch-btn.disable-toggle {
+    color: rgba(var(--sc-white), 0.3);
+  }
+  #sc-archive-modal .sc-arch-entry.is-disabled .sc-arch-btn.disable-toggle {
+    color: rgba(var(--sc-accent01), 0.55);
+  }
+  #sc-archive-modal .sc-arch-btn.save-edit {
+    color: rgba(var(--sc-accent01), 0.8);
+    font-size: 14px;
+    padding: 3px 8px;
+    border: 1px solid rgba(var(--sc-accent01), 0.3);
+    background: rgba(var(--sc-accent01), 0.06);
+  }
+  #sc-archive-modal .sc-arch-btn.save-edit:hover {
+    background: rgba(var(--sc-accent01), 0.18);
+    color: rgba(var(--sc-accent02), 1);
+  }
+  #sc-archive-modal .sc-arch-btn.cancel-edit {
+    font-size: 14px;
+    padding: 3px 8px;
+    border: 1px solid rgba(var(--sc-white), 0.1);
+  }
+  #sc-archive-modal .sc-arch-edit-actions {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    margin-top: 2px;
+  }
+  #sc-archive-modal .sc-arch-disabled-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(var(--sc-white), 0.06);
+    color: rgba(var(--sc-white), 0.35);
+    border: 1px solid rgba(var(--sc-white), 0.1);
+    vertical-align: middle;
+  }
+  #sc-archive-modal .sc-arch-empty {
+    color: rgba(var(--sc-white), 0.3);
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+  }
+
+  /* ── Short-screen mode (textarea focused) ──
   #sc-overlay.sc-textarea-focused .sc-status-row,
   #sc-overlay.sc-textarea-focused .sc-actions {
     display: none !important;
@@ -1901,11 +2182,7 @@ Core algorithm:
 
   #sc-overlay.sc-textarea-focused #sc-debug-container {
     display: none !important;
-  }
-
-  #sc-overlay.sc-textarea-focused .sc-panel {
-    height: 100vh;
-  }
+  } /*
 </style>
 
 <!-- FAB -->
@@ -1952,8 +2229,30 @@ Core algorithm:
         <div class="sc-io-actions">
           <button class="sc-btn" id="sc-io-copy" style="display:none;">Copy</button>
           <button class="sc-btn" id="sc-io-download" style="display:none;">Download File</button>
+          <button class="sc-btn" id="sc-io-load-file" style="display:none;">Load File</button>
           <button class="sc-btn" id="sc-io-confirm" style="display:none;">Import</button>
         </div>
+      </div>
+    </div>
+    <!-- Archive Modal — static text translated at open time via translateStaticDOM -->
+    <div id="sc-archive-modal">
+      <div class="sc-arch-head">
+        <div class="sc-arch-title">
+          <span class="sc-gicon" aria-hidden="true">inventory_2</span>
+          Memory Archive
+          <span class="sc-arch-count" id="sc-arch-count"></span>
+        </div>
+        <button class="sc-arch-close" type="button" id="sc-arch-close">&times;</button>
+      </div>
+      <div class="sc-arch-toolbar">
+        <div class="sc-arch-filter-pills" id="sc-arch-filter-pills">
+          <button class="sc-arch-pill active" data-arch-filter="all">All</button>
+          <button class="sc-arch-pill" data-arch-filter="active">Active</button>
+          <button class="sc-arch-pill" data-arch-filter="disabled">Disabled</button>
+        </div>
+        <button class="sc-arch-sort-btn" type="button" id="sc-arch-sort-toggle" title="Oldest first"><span class="sc-gicon">arrow_downward</span></button>
+      </div>
+      <div class="sc-arch-body" id="sc-arch-body">
       </div>
     </div>
   </div>
@@ -1976,10 +2275,18 @@ Core algorithm:
         if (SC_EN.hasOwnProperty(k)) SC_EN_REVERSE[SC_EN[k]] = k;
       }
     })();
+    // manifest "uiLanguage" select options use display labels (some with
+    // non-English/native names); the SC_LANG catalog keys its tables by
+    // English language name. Map option value -> catalog key here.
+    var SC_LANG_OPTION_MAP = {
+      'English': 'English',
+      'Español': 'Spanish',
+      '中文': 'Chinese'
+    };
     function getUiLang() {
       var lang = 'auto';
       try { lang = tavo.plugin.config.get('uiLanguage') || 'auto'; } catch (e) {}
-      return lang;
+      return SC_LANG_OPTION_MAP[lang] || lang;
     }
     // t(key, vars) — looks up `key` in the active language, falling back to
     // English, then the raw key itself. Supports {name}-style placeholders.
@@ -2024,6 +2331,7 @@ Core algorithm:
     var FAB_SIZE = 36;
     var DEFAULT_SETTINGS = {
       enabled: true,
+      noGhostImported: false,
       pauseSummarization: false,
       disableGhosting: false,
       noSummarizeVerbatim: true,
@@ -2114,6 +2422,7 @@ Core algorithm:
     var ioTextarea = document.getElementById('sc-io-textarea');
     var ioCopyBtn = document.getElementById('sc-io-copy');
     var ioDownloadBtn = document.getElementById('sc-io-download');
+    var ioLoadFileBtn = document.getElementById('sc-io-load-file');
     var ioConfirmBtn = document.getElementById('sc-io-confirm');
     var ioCloseBtn = document.getElementById('sc-io-close');
     
@@ -2139,11 +2448,16 @@ Core algorithm:
     var _snippetsOpen = true; // snippet browser collapsible state (open by default)
     var _addingCustomSnippet = false; // whether the inline add-snippet form is open
     var _triggeredOpen = false; // triggered memories collapsible state (closed by default)
+    var _layerOpen = {}; // per-layer collapsible state in the snippet browser, keyed by layerIdx (open by default when unset)
     var _settingsTab = 'summary'; // 'summary' | 'customapi'
     var _settingsDirty = false; // true once a settings field has changed since last save/render
     var _capiEditingId = null; // null = no form open, 'new' = add form
 
     // ––––– Debug console intercept
+    var _archiveModalOpen = false;
+    var _archiveFilter = 'all'; // 'all' | 'active' | 'disabled'
+    var _archiveSortDesc = false; // false = oldest→newest (default), true = newest→oldest
+    var _archiveEditingIdx = null; // index of entry currently being edited in modal
     var _debugOpen = false;
     var _debugEnabled = true; // console intercept on/off (default: on)
     var _debugVerbose = false; // extra diagnostic info in console (default: off)
@@ -2228,7 +2542,7 @@ Core algorithm:
       });
       var filtered = _debugLog.filter(function(e) { return _debugFilters[e.level]; });
       if (filtered.length === 0) {
-        logEl.innerHTML = '<div class="sc-debug-empty">No log entries' + (_debugEnabled ? '' : ' — enable capture first') + '</div>';
+        logEl.innerHTML = '<div class="sc-debug-empty">' + t('debug.noEntries') + (_debugEnabled ? '' : ' — ' + t('debug.enableCapture')) + '</div>';
         return;
       }
       var wasAtBottom = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 16;
@@ -2428,7 +2742,7 @@ Core algorithm:
     function getManifestDefaults() {
       var out = {};
       var keys = [
-        'enabled', 'pauseSummarization', 'disableGhosting', 'noSummarizeVerbatim',
+        'enabled', 'noGhostImported', 'pauseSummarization', 'disableGhosting', 'noSummarizeVerbatim',
         'verbatimTurns', 'turnsPerSummary', 'snippetsPerLayer', 'snippetsPerPromotion', 'snippetsKeptAfterPromotion',
         'maxLayers', 'triggeredMemoryLookback', 'triggeredMemoryCap',
         'triggeredMemoriesEnabled', 'promptPreset', 'secondaryPromptEnabled', 'secondaryPromptPreset',
@@ -2584,6 +2898,7 @@ Core algorithm:
         if (!Array.isArray(s.ghostedIds)) s.ghostedIds = [];
         if (typeof s.summarizedUpTo !== 'number') s.summarizedUpTo = -1;
         if (typeof s.lastMessageCount !== 'number') s.lastMessageCount = 0;
+        if (typeof s.importedSummarizedCount !== 'number') s.importedSummarizedCount = 0;
         // One-time cleanup: strip any inline TAGS: blocks out of stored .text
         if (migrateStateTags(s)) {
           try { tavo.set('sc_state', s, 'chat'); } catch(e) {}
@@ -2899,7 +3214,7 @@ Core algorithm:
         if (hasLayers) {
           html += '<div class="sc-section-title" style="margin-top:10px;">' + t('stats.layerBreakdown') + '</div>';
           html += '<div class="sc-layer-list">';
-          for (var i = layers.length - 1; i >= 0; i--) {
+          for (var i = 0; i < layers.length; i++) {
             var layer = layers[i];
             if (!layer || layer.length === 0) continue;
             var label = i === 0 ? t('stats.layer0Label'): t('stats.layerNLabel', {n: i});
@@ -2938,12 +3253,13 @@ Core algorithm:
       }
       var isPinned = !!sn.pinned;
       var isCustom = !!sn.custom;
+      var isImported = !!sn.imported;
       var isLast = layerLength != null ? (snippetIdx >= layerLength - 1) : false;
       var html = '<div class="sc-snippet' + (isCustom ? ' is-custom' : '') + '" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" style="display:flex;flex-direction:row;gap:4px;align-items:flex-start;">';
       // Left: up/down reorder column
       html += '<span class="sc-snippet-reorder">';
-      html += '<button class="sc-snippet-btn move-up" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="Move up"' + (snippetIdx === 0 ? ' disabled' : '') + '><span class="sc-gicon">arrow_upward</span></button>';
-      html += '<button class="sc-snippet-btn move-down" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="Move down"' + (isLast ? ' disabled' : '') + '><span class="sc-gicon">arrow_downward</span></button>';
+      html += '<button class="sc-snippet-btn move-up" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="' + t('snippet.moveUp') + '"' + (snippetIdx === 0 ? ' disabled' : '') + '><span class="sc-gicon">arrow_upward</span></button>';
+      html += '<button class="sc-snippet-btn move-down" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="' + t('snippet.moveDown') + '"' + (isLast ? ' disabled' : '') + '><span class="sc-gicon">arrow_downward</span></button>';
       html += '</span>';
       // Right: main content
       html += '<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">';
@@ -2951,12 +3267,13 @@ Core algorithm:
       if (layerIdx === 0) html += tplTagChips(_snTags);
       html += '<div class="sc-snippet-footer">';
       html += '<span class="sc-snippet-meta" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">';
-      if (isCustom) html += '<span class="sc-snippet-custom-badge">custom</span>';
+      if (isCustom) html += '<span class="sc-snippet-custom-badge">' + t('snippet.customBadge') + '</span>';
+      if (isImported) html += '<span class="sc-snippet-custom-badge" title="' + t('snippet.importedTitle') + '">' + t('snippet.importedBadge') + '</span>';
       html += '<span>' + rangeStr + escapeHtml(mergedRangeStr) + seedStr;
       if (sn.sid) html += ' <span class="sc-snippet-sid" title="Snippet ID">#' + escapeHtml(sn.sid) + '</span>';
       html += '</span></span>';
       html += '<span class="sc-snippet-actions">';
-      html += '<button class="sc-snippet-btn pin' + (isPinned ? ' is-pinned' : '') + '" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="' + (isPinned ? 'Unpin (allow promotion)' : 'Pin (prevent promotion)') + '"><span class="sc-gicon">push_pin</span></button>';
+      html += '<button class="sc-snippet-btn pin' + (isPinned ? ' is-pinned' : '') + '" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="' + (isPinned ? t('snippet.unpin') : t('snippet.pin')) + '"><span class="sc-gicon">push_pin</span></button>';
       if (canRedo) html += '<button class="sc-snippet-btn redo" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="' + t('snippet.regenerate') + '"><span class="sc-gicon">autorenew</span></button>';
       html += '<button class="sc-snippet-btn del" data-layer="' + layerIdx + '" data-idx="' + snippetIdx + '" title="' + t('snippet.delete') + '"><span class="sc-gicon">delete</span></button>';
       html += '</span>';
@@ -2967,10 +3284,19 @@ Core algorithm:
     }
     function tplSnippetLayerBlock(layerIdx, layer) {
       var label = layerIdx === 0 ? t('snippet.layer0Title'): t('snippet.layerNTitle', {n: layerIdx});
-      var html = '<div class="sc-snippet-layer"><div class="sc-snippet-layer-title">' + label + ' (' + layer.length + ')</div>';
+      var isOpen = _layerOpen[layerIdx] !== false; // open by default until explicitly collapsed
+      var html = '<div class="sc-snippet-layer">';
+      html += '<div class="sc-snippet-layer-title sc-inline-header' + (isOpen ? ' is-open' : '') + '" data-layer="' + layerIdx + '">';
+      html += '<span>' + label + ' (' + layer.length + ')</span>';
+      html += '<span class="sc-inline-arrow"><span class="sc-gicon">expand_more</span></span>';
+      html += '</div>';
+      html += '<div class="sc-snippet-layer-body sc-inline-body' + (isOpen ? ' is-open' : '') + '" data-layer="' + layerIdx + '">';
+      html += '<div class="sc-inline-body-inner">';
       for (var j = 0; j < layer.length; j++) {
         html += tplSnippetRow(layerIdx, j, layer[j], layer.length);
       }
+      html += '</div>';
+      html += '</div>';
       html += '</div>';
       return html;
     }
@@ -2980,7 +3306,7 @@ Core algorithm:
       html += '<div class="sc-inline-header' + (_snippetsOpen ? ' is-open': '') + '" id="sc-snippets-header">';
       html += '<div class="sc-section-title">' + t('snippet.browserTitle') + '</div>';
       html += '<span style="display:flex;align-items:center;gap:4px;">';
-      html += '<button class="sc-snippet-add-btn" id="sc-snippet-add-btn" title="Add custom snippet" type="button"><span class="sc-gicon">add</span></button>';
+      html += '<button class="sc-snippet-add-btn" id="sc-snippet-add-btn" title="' + t('snippet.addBtn.title') + '" type="button"><span class="sc-gicon">add</span></button>';
       html += '<span class="sc-inline-arrow"><span class="sc-gicon">expand_more</span></span>';
       html += '</span>';
       html += '</div>';
@@ -2988,10 +3314,10 @@ Core algorithm:
       html += '<div class="sc-inline-body-inner">';
       if (_addingCustomSnippet) {
         html += '<div class="sc-snippet-add-form" id="sc-snippet-add-form">';
-        html += '<textarea class="sc-snippet-edit" id="sc-snippet-add-ta" placeholder="Enter custom memory text..." style="min-height:3lh;max-height:8lh;"></textarea>';
+        html += '<textarea class="sc-snippet-edit" id="sc-snippet-add-ta" placeholder="' + escapeHtml(t('snippet.addPlaceholder')) + '" style="min-height:3lh;max-height:8lh;"></textarea>';
         html += '<div class="sc-snippet-add-form-actions">';
-        html += '<button class="sc-btn" id="sc-snippet-add-cancel" type="button">Cancel</button>';
-        html += '<button class="sc-btn" id="sc-snippet-add-save" type="button">Add Snippet</button>';
+        html += '<button class="sc-btn" id="sc-snippet-add-cancel" type="button">' + t('btn.cancel') + '</button>';
+        html += '<button class="sc-btn" id="sc-snippet-add-save" type="button">' + t('btn.addSnippet') + '</button>';
         html += '</div>';
         html += '</div>';
       }
@@ -3002,7 +3328,7 @@ Core algorithm:
       if (isEmpty) {
         html += '<div class="sc-empty">' + t('snippet.browserEmpty') + '</div>';
       } else {
-        for (var i = layers.length - 1; i >= 0; i--) {
+        for (var i = 0; i < layers.length; i++) {
           var layer = layers[i];
           if (!layer || layer.length === 0) continue;
           html += tplSnippetLayerBlock(i, layer);
@@ -3030,7 +3356,10 @@ Core algorithm:
       var html = '<div class="sc-section" style="margin-bottom:10px;">';
       html += '<div class="sc-inline-header' + (_triggeredOpen ? ' is-open': '') + '" id="sc-triggered-header">';
       html += '<div class="sc-section-title">' + t('triggered.title') + (items && items.length ? ' (' + items.length + ')': '') + (enabled === false ? t('triggered.off'): '') + '</div>';
+      html += '<span style="display:flex;align-items:center;gap:6px;">';
+      html += '<button class="sc-snippet-add-btn" id="sc-btn-open-archive" title="' + t('archive.openBtn.title') + '" type="button" style="font-size:14px;padding:1px 7px;border:1px solid rgba(var(--sc-accent01),0.3);border-radius:5px;color:rgba(var(--sc-accent02),1);background:rgba(var(--sc-accent01),0.07);white-space:nowrap;" onclick="event.stopPropagation()"><span class="sc-gicon" style="font-size:14px;vertical-align:middle;">archive</span></button>';
       html += '<span class="sc-inline-arrow"><span class="sc-gicon">expand_more</span></span>';
+      html += '</span>';
       html += '</div>';
       html += '<div class="sc-inline-body' + (_triggeredOpen ? ' is-open': '') + '" id="sc-triggered-body">';
       html += '<div class="sc-inline-body-inner">';
@@ -3090,9 +3419,9 @@ Core algorithm:
       var html = '<div class="sc-setting-row" style="flex-direction:column;align-items:stretch;gap:8px;">';
       html += '<div style="display:flex;justify-content:space-between;align-items:center;"><div class="sc-setting-info"><div class="sc-setting-label">' + t('settings.promptStyle.label') + '</div><div class="sc-setting-desc">' + t('settings.promptStyle.desc') + '</div></div>';
       html += '<div class="sc-pill-group">';
-      html += '<button class="sc-pill' + (promptPreset === 'narrative' ? ' active': '') + '" data-preset="narrative">Narrative</button>';
-      html += '<button class="sc-pill' + (promptPreset === 'gamestate' ? ' active': '') + '" data-preset="gamestate">Game State</button>';
-      html += '<button class="sc-pill' + (promptPreset === 'custom' ? ' active': '') + '" data-preset="custom">Custom</button>';
+      html += '<button class="sc-pill' + (promptPreset === 'narrative' ? ' active': '') + '" data-preset="narrative">' + t('preset.narrative') + '</button>';
+      html += '<button class="sc-pill' + (promptPreset === 'gamestate' ? ' active': '') + '" data-preset="gamestate">' + t('preset.gamestate') + '</button>';
+      html += '<button class="sc-pill' + (promptPreset === 'custom' ? ' active': '') + '" data-preset="custom">' + t('preset.custom') + '</button>';
       html += '</div></div>';
       html += '<div class="sc-custom-prompt-wrap' + (promptPreset === 'custom' ? ' is-open': '') + '" id="sc-custom-prompt-wrap">';
       html += '<div class="sc-textarea-wrap"><textarea class="sc-custom-prompt" id="sc-cfg-customprompt" placeholder="' + escapeHtml(t('settings.promptStyle.placeholder')) + '">' + escapeHtml(customPrompt) + '</textarea><div class="sc-resize-handle" title="' + t('preview.dragResize') + '"></div></div>';
@@ -3105,9 +3434,9 @@ Core algorithm:
       html += '<div style="display:flex;align-items:center;gap:10px;">';
       html += '<div class="sc-setting-info" style="flex:1;min-width:0;"><div class="sc-setting-label">' + t('settings.jailbreak.label') + '</div><div class="sc-setting-desc">' + t('settings.jailbreak.desc') + '</div></div>';
       html += '<div class="sc-pill-group" style="flex-shrink:0;">';
-      html += '<button type="button" class="sc-pill' + (preset === 'light' ? ' active': '') + '" data-secondary-preset="light">Light</button>';
-      html += '<button type="button" class="sc-pill' + (preset === 'heavy' ? ' active': '') + '" data-secondary-preset="heavy">Heavy</button>';
-      html += '<button type="button" class="sc-pill' + (preset === 'custom' ? ' active': '') + '" data-secondary-preset="custom">Custom</button>';
+      html += '<button type="button" class="sc-pill' + (preset === 'light' ? ' active': '') + '" data-secondary-preset="light">' + t('preset.light') + '</button>';
+      html += '<button type="button" class="sc-pill' + (preset === 'heavy' ? ' active': '') + '" data-secondary-preset="heavy">' + t('preset.heavy') + '</button>';
+      html += '<button type="button" class="sc-pill' + (preset === 'custom' ? ' active': '') + '" data-secondary-preset="custom">' + t('preset.custom') + '</button>';
       html += '</div>';
       html += '<div class="sc-setting-control" style="flex-shrink:0;"><label class="sc-toggle"><input type="checkbox" id="sc-cfg-secondary-enabled"' + (enabled ? ' checked': '') + '><span class="sc-toggle-track"></span></label></div>';
       html += '</div>';
@@ -3120,6 +3449,7 @@ Core algorithm:
     function tplSettingsSummaryTab(scfg, promptPreset, customPrompt, ltmEnabled, secondaryPrompt) {
       var html = '<div class="sc-settings-grid">';
       html += tplToggleRow('sc-cfg-enabled', t('settings.enable.label'), t('settings.enable.desc'), cfgVal(scfg, 'enabled'));
+      html += tplToggleRow('sc-cfg-noghost-imported', t('settings.noGhostImported.label'), t('settings.noGhostImported.desc'), cfgVal(scfg, 'noGhostImported'));
       html += tplSecondaryPromptRow(cfgVal(scfg, 'secondaryPromptEnabled'), cfgVal(scfg, 'secondaryPromptPreset'), secondaryPrompt);
       html += tplToggleRow('sc-cfg-triggered-enabled', t('settings.triggered.label'), t('settings.triggered.desc'), cfgVal(scfg, 'triggeredMemoriesEnabled'));
       html += '<div class="sc-setting-row"><div class="sc-setting-info"><div class="sc-setting-label">' + t('ltm.label') + '</div><div class="sc-setting-desc">' + t('ltm.desc') + '</div></div><div class="sc-setting-control"><label class="sc-toggle"><input type="checkbox" id="sc-ltm-toggle"' + (ltmEnabled ? ' checked': '') + '><span class="sc-toggle-track"></span></label></div></div>';
@@ -3160,11 +3490,13 @@ Core algorithm:
     function tplCapiForm(editing, capiEditingId) {
       var tTemp = editing && editing.temperature != null ? editing.temperature: 0.3;
       var tTopP = editing && editing.topP != null ? editing.topP: 1;
-      var tMaxTok = editing && editing.maxTokens != null ? editing.maxTokens: 2000;
+      var tMaxTok = editing && editing.maxTokens != null ? editing.maxTokens: 0;
       var tMaxTokDisplay = tMaxTok === 0 ? t('capi.unlimited') : tMaxTok;
       var tFreqPen = editing && editing.frequencyPenalty != null ? editing.frequencyPenalty: 0;
       var tPresPen = editing && editing.presencePenalty != null ? editing.presencePenalty: 0;
-      var tTimeout = editing && editing.timeoutSec != null ? editing.timeoutSec: 60;
+      var tTimeout = editing && editing.timeoutSec != null ? editing.timeoutSec: 180;
+      var tThinkBudget = editing && editing.thinkingBudget != null ? editing.thinkingBudget: 0;
+      var tThinkBudgetDisplay = tThinkBudget === 0 ? t('capi.unlimited') : tThinkBudget;
       var html = '<div class="sc-capi-form" id="sc-capi-form">';
       html += '<label>' + t('capi.name') + '</label><input type="text" id="sc-capi-name" value="' + escapeHtml(editing ? editing.name: '') + '" placeholder="' + escapeHtml(t('capi.namePlaceholder')) + '">';
       html += '<label>' + t('capi.baseUrl') + '</label><input type="text" id="sc-capi-url" value="' + escapeHtml(editing ? editing.url: '') + '" placeholder="' + escapeHtml(t('capi.baseUrlPlaceholder')) + '">';
@@ -3177,10 +3509,11 @@ Core algorithm:
       html += '<div class="sc-capi-form-row">';
       html += tplCapiSlider('sc-capi-temp', t('capi.temperature'), 0, 2, 0.05, tTemp);
       html += tplCapiSlider('sc-capi-topp', t('capi.topP'), 0, 1, 0.05, tTopP);
-      html += tplCapiSlider('sc-capi-maxtok', t('capi.maxTokens'), 0, 8000, 50, tMaxTok, tMaxTokDisplay);
+      html += tplCapiSlider('sc-capi-maxtok', t('capi.maxTokens'), 0, 128000, 1000, tMaxTok, tMaxTokDisplay);
       html += tplCapiSlider('sc-capi-freqpen', t('capi.freqPenalty'), -2, 2, 0.05, tFreqPen);
       html += tplCapiSlider('sc-capi-prespen', t('capi.presPenalty'), -2, 2, 0.05, tPresPen);
-      html += tplCapiSlider('sc-capi-timeout', t('capi.timeout'), 5, 180, 5, tTimeout);
+      html += tplCapiSlider('sc-capi-timeout', t('capi.timeout'), 5, 600, 5, tTimeout);
+      html += tplCapiSlider('sc-capi-thinkbudget', t('capi.thinkingBudget'), 0, 32000, 500, tThinkBudget, tThinkBudgetDisplay);
       html += '</div>';
       html += '<div class="sc-capi-form-actions">';
       html += '<button class="sc-btn" id="sc-capi-cancel" type="button">' + t('btn.cancel') + '</button>';
@@ -3221,9 +3554,9 @@ Core algorithm:
       html += '<span class="sc-collapsible-title">' + t('settings.title');
       if (perChat) {
         if (hasChatCfg) {
-          html += ' <span class="sc-perchat-badge sc-perchat-badge-custom" title="This chat has its own saved settings">chat</span>';
+          html += ' <span class="sc-perchat-badge sc-perchat-badge-custom" title="' + t('settings.perchat.activeTitle') + '">chat</span>';
         } else {
-          html += ' <span class="sc-perchat-badge" title="Using default settings — no overrides saved for this chat">defaults</span>';
+          html += ' <span class="sc-perchat-badge" title="' + t('settings.perchat.defaultTitle') + '">defaults</span>';
         }
       }
       html += '</span>';
@@ -3234,13 +3567,15 @@ Core algorithm:
       html += '<div class="sc-perchat-bar">';
       html += '<span class="sc-gicon" style="font-size:14px;color:rgba(var(--sc-accent01),0.8);">tune</span>';
       if (!perChat) {
-        html += '<span style="flex:1;font-size:11px;color:rgba(var(--sc-white),0.5);">Global settings — applies to all chats.</span>';
-        html += '<button type="button" class="sc-btn" id="sc-cfg-reset-defaults" style="font-size:10.5px;padding:3px 8px;">Reset to Defaults</button>';
+        html += '<span style="flex:1;font-size:11px;color:rgba(var(--sc-white),0.5);">' + t('settings.showingDefaultsGlobal') + '</span>';
+        html += '<button type="button" class="sc-btn" id="sc-cfg-reset-defaults" style="font-size:10.5px;padding:3px 8px;">' + t('settings.resetTitle')
++ '</button>';
       } else if (hasChatCfg) {
-        html += '<span style="flex:1;font-size:11px;color:rgba(var(--sc-white),0.6);">Per-chat settings active for this chat.</span>';
-        html += '<button type="button" class="sc-btn" id="sc-cfg-reset-chat" style="font-size:10.5px;padding:3px 8px;">Reset to Defaults</button>';
+        html += '<span style="flex:1;font-size:11px;color:rgba(var(--sc-white),0.6);">' + t('settings.perchat.activeMsg') + '</span>';
+        html += '<button type="button" class="sc-btn" id="sc-cfg-reset-chat" style="font-size:10.5px;padding:3px 8px;">' + t('settings.resetTitle')
++ '</button>';
       } else {
-        html += '<span style="flex:1;font-size:11px;color:rgba(var(--sc-white),0.45);">Showing defaults. Save to create per-chat settings.</span>';
+        html += '<span style="flex:1;font-size:11px;color:rgba(var(--sc-white),0.45);">' + t('settings.showingDefaultsChat') + '</span>';
       }
       html += '</div>';
 
@@ -3256,14 +3591,15 @@ Core algorithm:
       html += '<div id="sc-settings-tab-customapi" style="display:' + (opts.settingsTab === 'customapi' ? 'block': 'none') + ';">';
       html += '<div class="sc-perchat-bar" style="margin-bottom:8px;">';
       html += '<span class="sc-gicon" style="font-size:14px;color:rgba(var(--sc-accent01),0.8);">public</span>';
-      html += '<span style="font-size:11px;color:rgba(var(--sc-white),0.5);">Custom API is always global — applies to every chat.</span>';
+      html += '<span style="font-size:11px;color:rgba(var(--sc-white),0.5);">' + t('settings.globalCustomAPIMessage')
+ + '</span>';
       html += '</div>';
       html += tplSettingsCustomApiTab(opts.scfg, opts.customApis, opts.activeCapiId, opts.capiEditingId);
       html += '</div>';
 
       html += '<div class="sc-settings-save-bar" id="sc-settings-save-bar">';
       html += '<span class="sc-unsaved-pill" id="sc-unsaved-pill" style="display:none;">' + t('settings.unsaved') + '</span>';
-      html += '<button class="sc-btn" id="sc-cfg-save">' + (perChat ? 'Save for This Chat' : t('btn.saveSettings')) + '</button>';
+      html += '<button class="sc-btn" id="sc-cfg-save">' + (perChat ? t('btn.saveSettingsChat') : t('btn.saveSettings')) + '</button>';
       html += '</div>';
 
       html += '</div>'; // sc-collapsible-body
@@ -3277,8 +3613,8 @@ Core algorithm:
       // Header
       html += '<div class="sc-debug-header' + (_debugOpen ? ' is-open' : '') + '" id="sc-debug-header">';
       html += '<div class="sc-debug-title-wrap">';
-      html += '<span class="sc-debug-title">Console</span>';
-      html += '<span class="sc-perchat-badge" style="background:rgba(var(--sc-warn),0.12);color:rgba(var(--sc-warn),0.8);border-color:rgba(var(--sc-warn),0.3);">debug</span>';
+      html += '<span class="sc-debug-title">' + t('debug.title') + '</span>';
+      html += '<span class="sc-perchat-badge" style="background:rgba(var(--sc-warn),0.12);color:rgba(var(--sc-warn),0.8);border-color:rgba(var(--sc-warn),0.3);">' + t('debug.badge') + '</span>';
       if (logCount > 0) {
         html += '<span class="sc-debug-badge" id="sc-debug-badge">' + logCount + '</span>';
       } else {
@@ -3304,21 +3640,21 @@ Core algorithm:
 
       // Toolbar
       html += '<div class="sc-debug-toolbar">';
-      html += '<label class="sc-toggle sc-toggle-warn" title="Capture console output (log/warn/error/info/debug)" style="flex-shrink:0;">' +
+      html += '<label class="sc-toggle sc-toggle-warn" title="' + t('debug.captureTitle') + '" style="flex-shrink:0;">' +
         '<input type="checkbox" id="sc-debug-capture"' + (_debugEnabled ? ' checked' : '') + '>' +
         '<span class="sc-toggle-track"></span></label>';
-      html += '<span style="font-size:11px;color:rgba(var(--sc-warn),0.7);flex:1;">Capture console</span>';
-      html += '<button class="sc-debug-btn" id="sc-debug-copy" title="Copy log to clipboard">Copy</button>';
-      html += '<button class="sc-debug-btn" id="sc-debug-clear" title="Clear log">Clear</button>';
-      html += '<button class="sc-debug-btn" id="sc-debug-refresh" title="Refresh state snapshot">Refresh</button>';
+      html += '<span style="font-size:11px;color:rgba(var(--sc-warn),0.7);flex:1;">' + t('debug.captureLabel') + '</span>';
+      html += '<button class="sc-debug-btn" id="sc-debug-copy" title="' + t('debug.copyTitle') + '">' + t('btn.copy') + '</button>';
+      html += '<button class="sc-debug-btn" id="sc-debug-clear" title="' + t('debug.clearTitle') + '">' + t('btn.clear') + '</button>';
+      html += '<button class="sc-debug-btn" id="sc-debug-refresh" title="' + t('debug.refreshTitle') + '">' + t('btn.refresh') + '</button>';
       html += '</div>';
 
       // Verbose diagnostic toggle
       html += '<div style="display:flex;align-items:center;gap:8px;padding:2px 0;">';
-      html += '<label class="sc-toggle sc-toggle-warn" title="Log extra diagnostic info on each poll tick (can be noisy)" style="flex-shrink:0;">' +
+      html += '<label class="sc-toggle sc-toggle-warn" title="' + t('debug.verboseTitle') + '" style="flex-shrink:0;">' +
         '<input type="checkbox" id="sc-debug-verbose"' + (_debugVerbose ? ' checked' : '') + '>' +
         '<span class="sc-toggle-track"></span></label>';
-      html += '<span style="font-size:11px;color:rgba(var(--sc-warn),0.7);">Verbose diagnostics (poll tick info, state diffs)</span>';
+      html += '<span style="font-size:11px;color:rgba(var(--sc-warn),0.7);">' + t('debug.verboseLabel') + '</span>';
       html += '</div>';
 
       // Filter pills
@@ -3336,7 +3672,7 @@ Core algorithm:
       html += '<div class="sc-debug-log" id="sc-debug-log">';
       var filtered = _debugLog.filter(function(e){ return _debugFilters[e.level]; });
       if (filtered.length === 0) {
-        html += '<div class="sc-debug-empty">No log entries' + (_debugEnabled ? '' : ' — enable "Capture console" first') + '</div>';
+        html += '<div class="sc-debug-empty">' + t('debug.noEntries') + (_debugEnabled ? '' : ' — ' + t('debug.enableCapture')) + '</div>';
       } else {
         for (var di = 0; di < filtered.length; di++) {
           var de = filtered[di];
@@ -3561,25 +3897,27 @@ Core algorithm:
       if (choice && typeof choice.text === 'string') return choice.text;
       return '';
     }
-    async function generateViaCustomApi(prompt, profile, genOpts) {
+    async function generateViaCustomApi(systemPrompt, userPrompt, profile, genOpts) {
       if (!profile || !profile.url) throw new Error('No custom API endpoint configured.');
       if (!profile.model) throw new Error('Custom API profile is missing a model name.');
 
+      var messages = [];
+      if (systemPrompt) messages.push({ role: 'system', content: String(systemPrompt) });
+      messages.push({ role: 'user', content: String(userPrompt || '') });
+
       var body = {
         model: profile.model,
-        messages: [{
-          role: 'user',
-          content: String(prompt || '')
-        }],
-        temperature: (genOpts && genOpts.settings && genOpts.settings.temperature != null)
-        ? genOpts.settings.temperature: (profile.temperature != null ? profile.temperature: 0.3),
+        messages: messages,
+        temperature: profile.temperature != null ? profile.temperature : 0.3,
         stream: false
       };
       if (profile.topP !== '' && profile.topP != null) body.top_p = Number(profile.topP);
-      var maxTokens = Number((genOpts && genOpts.settings && genOpts.settings.maxCompletionTokens) || profile.maxTokens || 0);
+      var maxTokens = Number(profile.maxTokens || 0);
       if (maxTokens > 0) body.max_tokens = maxTokens;
       if (profile.frequencyPenalty !== '' && profile.frequencyPenalty != null && Number(profile.frequencyPenalty) !== 0) body.frequency_penalty = Number(profile.frequencyPenalty);
       if (profile.presencePenalty !== '' && profile.presencePenalty != null && Number(profile.presencePenalty) !== 0) body.presence_penalty = Number(profile.presencePenalty);
+      var thinkingBudget = Number(profile.thinkingBudget || 0);
+      if (thinkingBudget > 0) body.thinking = { type: 'enabled', budget_tokens: thinkingBudget };
 
       var headers = {
         'Content-Type': 'application/json'
@@ -3587,12 +3925,13 @@ Core algorithm:
       if (profile.apiKey) headers.Authorization = 'Bearer ' + profile.apiKey;
 
       var controller = new AbortController();
-      var timeoutMs = (profile.timeoutSec != null ? Number(profile.timeoutSec): 60) * 1000;
+      var timeoutMs = (profile.timeoutSec != null ? Number(profile.timeoutSec): 180) * 1000;
       var timer = setTimeout(function () {
         controller.abort();
-      }, timeoutMs > 0 ? timeoutMs: 60000);
+      }, timeoutMs > 0 ? timeoutMs: 180000);
       var response,
       responseBody;
+      console.log('[sc] Custom API request:', JSON.stringify(body, null, 2));
       try {
         response = await fetch(customEndpointUrl(profile.url), {
           method: 'POST', headers: headers, body: JSON.stringify(body), signal: controller.signal
@@ -3716,20 +4055,18 @@ Core algorithm:
         '</tagging_rules>';
       }
 
+      var activeApi = settings.useCustomApi ? getActiveCustomApi() : null;
+
       var genOpts = {
         context: false,
-        settings: {
-          temperature: 0.3,
-          maxCompletionTokens: 2000
-        },
       };
 
       // Always prepend the system prompt directly — no preset routing.
       // Presets accumulate into the conversation context over time and cause
       // the injected content to grow with each call. The prompts are self-contained.
-      var fullPrompt = getSummarizerSystemPrompt() + '\n\n' + userPrompt;
+      var systemPrompt = getSummarizerSystemPrompt();
+      var fullPrompt = systemPrompt + '\n\n' + userPrompt;
 
-      var activeApi = settings.useCustomApi ? getActiveCustomApi(): null;
       var lastError = null;
       for (var attempt = 0; attempt <= RETRY_CONFIG.maxRetries; attempt++) {
         if (_abortRequested) {
@@ -3741,7 +4078,7 @@ Core algorithm:
         }
         try {
           var result = activeApi
-          ? await generateViaCustomApi(fullPrompt, activeApi, genOpts): await tavo.generate(fullPrompt, genOpts);
+          ? await generateViaCustomApi(systemPrompt, userPrompt, activeApi, genOpts): await tavo.generate(fullPrompt, genOpts);
           var trimmed = cleanSummarizerOutput((result || '').trim());
           if (!trimmed) {
             window._scFailReason = 'empty'; // Mark it as an empty response
@@ -3905,6 +4242,28 @@ Core algorithm:
       }
       return false;
     }
+    // Removes a single archive entry matching by turnRange (L0) or sid.
+    function removeArchiveEntry(sn) {
+      if (!sn) return false;
+      var meta = getArchiveMeta();
+      var removed = false;
+      for (var n = 1; n <= meta.shardCount; n++) {
+        var shard = getArchiveShard(n);
+        var before = shard.length;
+        shard = shard.filter(function (entry) {
+          if (sn.turnRange && entry.turnRange &&
+              entry.turnRange[0] === sn.turnRange[0] &&
+              entry.turnRange[1] === sn.turnRange[1]) return false;
+          if (sn.sid && entry.sid && entry.sid === sn.sid) return false;
+          return true;
+        });
+        if (shard.length !== before) {
+          setArchiveShard(n, shard);
+          removed = true;
+        }
+      }
+      return removed;
+    }
     // Rebuilds the sharded archive from a flat array (used on import).
     // Also blanks out any now-unused trailing shards left over from a larger previous archive, so stale data doesn't linger.
     function setArchiveFromFlat(flatArray) {
@@ -4061,6 +4420,7 @@ Core algorithm:
         var scored = [];
         for (var k = 0; k < archive.length; k++) {
           var entry = archive[k];
+          if (entry.disabled) continue; // user deactivated this memory
           var key = entry.turnRange ? (entry.turnRange[0] + ':' + entry.turnRange[1]): null;
           if (key && liveL0Ids[key]) continue; // still live in the normal stack, skip
           var score = scoreArchiveEntry(entry.tags, keywordSet);
@@ -4095,8 +4455,8 @@ Core algorithm:
       }
       return snippets;
     }
-    async function updateInjection() {
-      var state = getState();
+    async function updateInjection(stateOverride) {
+      var state = stateOverride || getState();
       updateFabBadge(state);
 
       // [Retrieval pass over the permanent Layer 0 archive — cheap, no LLM call.
@@ -4407,6 +4767,7 @@ Core algorithm:
           var before = state.layers[0].length;
           state.layers[0] = state.layers[0].filter(function (sn) {
             if (!sn.turnRange) return true;
+            if (sn.imported) return true; // never prune cross-chat imported snippets
             return currentIds[sn.turnRange[1]];
           });
           var removed = before - state.layers[0].length;
@@ -4468,6 +4829,29 @@ Core algorithm:
           if (msgs[j].id === sn.turnRange[0]) inRange = true;
           if (inRange) covered[msgs[j].id] = true;
           if (msgs[j].id === sn.turnRange[1]) break;
+        }
+      }
+
+      // Imported snippets have foreign turnRange IDs (from the source chat) that
+      // will never match any message in this chat, so the ghosted messages they
+      // cover never appear in the covered map above.  Guard against that: if any
+      // imported snippets exist AND noGhostImported is off (meaning messages were
+      // actually hidden during import), the ghostedIds list was rebuilt from
+      // current-chat IDs during import — mark them all as covered so gap recovery
+      // doesn't try to re-summarize them.  When noGhostImported is on, messages
+      // were never hidden, so no covering is needed.
+      var hasImportedSnippets = false;
+      for (var li = 0; li < state.layers.length; li++) {
+        var lay = state.layers[li];
+        if (!Array.isArray(lay)) continue;
+        for (var si = 0; si < lay.length; si++) {
+          if (lay[si] && lay[si].imported) { hasImportedSnippets = true; break; }
+        }
+        if (hasImportedSnippets) break;
+      }
+      if (hasImportedSnippets && !settings.noGhostImported && Array.isArray(state.ghostedIds)) {
+        for (var gi = 0; gi < state.ghostedIds.length; gi++) {
+          covered[state.ghostedIds[gi]] = true;
         }
       }
 
@@ -5240,6 +5624,9 @@ Core algorithm:
       overlay.classList.add('is-open');
       fab.style.opacity = '0.5';
       _configCache = getConfig();
+      var iphoneMode = false;
+      try { iphoneMode = !!tavo.plugin.config.get('iphoneMode'); } catch (e) {}
+      overlay.classList.toggle('cm-iphone-mode', iphoneMode);
       translateStaticDOM(overlay);
       renderAll();
     }
@@ -5261,6 +5648,21 @@ Core algorithm:
     
     // ––––– Rendering
     async function renderAll() {
+      try {
+        await renderAllInner();
+      } catch (e) {
+        // A failure anywhere in renderAllInner (bad state shape, a Tavo API
+        // hiccup, etc.) must not leave stale DOM behind — in particular an
+        // in-progress snippet edit (.sc-snippet.is-editing + injected
+        // <textarea>) that would otherwise require a page reload to clear.
+        console.error('[sc] renderAll failed:', e);
+        var stuck = body.querySelectorAll('.sc-snippet.is-editing');
+        for (var i = 0; i < stuck.length; i++) stuck[i].classList.remove('is-editing');
+        var stuckAdd = body.querySelectorAll('.sc-snippet-add-form.is-editing');
+        for (var j = 0; j < stuckAdd.length; j++) stuckAdd[j].classList.remove('is-editing');
+      }
+    }
+    async function renderAllInner() {
       var settings = await getEffectiveSettings();
       var state = getState();
       var ltmMemory = await getLtmMemory();
@@ -5501,11 +5903,11 @@ Core algorithm:
           var ta = document.getElementById('sc-snippet-add-ta');
           var text = ta ? ta.value.trim() : '';
           if (!text) {
-            tavo.utils.toast('Please enter some text for the snippet.');
+            tavo.utils.toast(t('toast.snippetTextRequired'));
             return;
           }
           snippetAddSave.disabled = true;
-          snippetAddSave.textContent = 'Adding...';
+          snippetAddSave.textContent = t('btn.adding');
           try {
             var state = getState();
             var entry = {
@@ -5518,13 +5920,13 @@ Core algorithm:
             };
             ensureLayer(state, 0).push(entry);
             saveState(state);
-            await updateInjection();
+            await updateInjection(state);
             _addingCustomSnippet = false;
-            tavo.utils.toast('Custom snippet added.');
+            tavo.utils.toast(t('toast.customSnippetAdded'));
           } finally {
             if (snippetAddSave) {
               snippetAddSave.disabled = false;
-              snippetAddSave.textContent = 'Add Snippet';
+              snippetAddSave.textContent = t('btn.addSnippet');
             }
             renderAll();
           }
@@ -5556,6 +5958,46 @@ Core algorithm:
           triggeredBody.classList.toggle('is-open', _triggeredOpen);
         });
       }
+
+      // See Archive button
+      var openArchiveBtn = document.getElementById('sc-btn-open-archive');
+      if (openArchiveBtn) {
+        openArchiveBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openArchiveModal();
+        });
+      }
+
+      // Archive modal close
+      var archCloseBtn = document.getElementById('sc-arch-close');
+      if (archCloseBtn) {
+        archCloseBtn.addEventListener('click', function () {
+          closeArchiveModal();
+        });
+      }
+
+      // Archive filter pills
+      document.querySelectorAll('#sc-archive-modal .sc-arch-pill[data-arch-filter]').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          _archiveFilter = pill.getAttribute('data-arch-filter');
+          document.querySelectorAll('#sc-archive-modal .sc-arch-pill[data-arch-filter]').forEach(function (p) {
+            p.classList.toggle('active', p === pill);
+          });
+          renderArchiveBody();
+        });
+      });
+
+      // Archive sort-order toggle
+      var archSortBtn = document.getElementById('sc-arch-sort-toggle');
+      if (archSortBtn && !archSortBtn.__scBound) {
+        archSortBtn.__scBound = true;
+        archSortBtn.addEventListener('click', function () {
+          _archiveSortDesc = !_archiveSortDesc;
+          updateArchiveSortBtn();
+          renderArchiveBody();
+        });
+      }
+      updateArchiveSortBtn();
 
       // ––––– Debug panel events
       var debugHeader = document.getElementById('sc-debug-header');
@@ -5663,10 +6105,10 @@ Core algorithm:
           var txt = _debugLog.map(function (e) {
             return '[' + e.ts + '] [' + e.level.toUpperCase() + '] ' + e.msg;
           }).join('\n');
-          if (!txt) { if (_debugEnabled) { tavo.utils.toast('Log is empty.'); } else { tavo.utils.toast('Enable capture first.'); } return; }
+          if (!txt) { if (_debugEnabled) { tavo.utils.toast(t('debug.logEmpty')); } else { tavo.utils.toast(t('debug.enableCaptureFirst')); } return; }
           try {
             navigator.clipboard.writeText(txt).then(function () {
-              tavo.utils.toast('Debug log copied to clipboard (' + _debugLog.length + ' entries).');
+              tavo.utils.toast(t('debug.copiedEntries', {count: _debugLog.length}));
             }).catch(function () {
               // fallback: show in a temp textarea
               var ta = document.createElement('textarea');
@@ -5674,9 +6116,9 @@ Core algorithm:
               document.body.appendChild(ta); ta.focus(); ta.select();
               document.execCommand('copy');
               document.body.removeChild(ta);
-              tavo.utils.toast('Debug log copied (' + _debugLog.length + ' entries).');
+              tavo.utils.toast(t('debug.copiedEntries', {count: _debugLog.length}));
             });
-          } catch(e) { tavo.utils.toast('Copy failed: ' + e.message); }
+          } catch(e) { tavo.utils.toast(t('debug.copyFailed') + e.message); }
         });
       }
 
@@ -5819,7 +6261,7 @@ Core algorithm:
           var isHidden = keyInput.type === 'password';
           keyInput.type = isHidden ? 'text': 'password';
           capiKeyToggleBtn.querySelector('.sc-gicon').textContent = isHidden ? 'visibility_off': 'visibility';
-          capiKeyToggleBtn.title = isHidden ? 'Hide API key': 'Show API key';
+          capiKeyToggleBtn.title = isHidden ? t('capi.hideKey') : t('capi.showKey');
         });
       }
 
@@ -5830,7 +6272,7 @@ Core algorithm:
           var valEl = document.getElementById(slider.id + '-val');
           if (!valEl) return;
           slider.addEventListener('input', function () {
-            if (slider.id === 'sc-capi-maxtok' && slider.value === '0') {
+            if ((slider.id === 'sc-capi-maxtok' || slider.id === 'sc-capi-thinkbudget') && slider.value === '0') {
               valEl.textContent = t('capi.unlimited');
             } else {
               valEl.textContent = slider.value;
@@ -5859,7 +6301,8 @@ Core algorithm:
           maxTokens: parseInt(document.getElementById('sc-capi-maxtok').value, 10) || 0,
           frequencyPenalty: parseFloat(document.getElementById('sc-capi-freqpen').value) || 0,
           presencePenalty: parseFloat(document.getElementById('sc-capi-prespen').value) || 0,
-          timeoutSec: parseInt(document.getElementById('sc-capi-timeout').value, 10) || 60
+          timeoutSec: parseInt(document.getElementById('sc-capi-timeout').value, 10) || 60,
+          thinkingBudget: parseInt(document.getElementById('sc-capi-thinkbudget').value, 10) || 0
         };
         if (!profile.id) delete profile.id;
         upsertCustomApi(profile);
@@ -5872,7 +6315,8 @@ Core algorithm:
       document.querySelectorAll('#sc-overlay [data-capi-del]').forEach(function (btn) {
         btn.addEventListener('click', async function () {
           var id = btn.getAttribute('data-capi-del');
-          var ok = await showInlineConfirm(btn, {
+          var row = btn.closest('.sc-capi-row') || btn;
+          var ok = await showInlineConfirm(row, {
             title: t('confirm.deleteApi.title'), message: t('confirm.deleteApi.message'), confirmLabel: t('btn.delete')
           });
           if (!ok) return;
@@ -5885,9 +6329,9 @@ Core algorithm:
       var resetChatBtn = document.getElementById('sc-cfg-reset-chat');
       if (resetChatBtn) resetChatBtn.addEventListener('click', async function () {
         var confirmPromise = showInlineConfirm(resetChatBtn.closest('.sc-perchat-bar'), {
-          title: 'Reset Chat Settings',
-          message: 'Remove per-chat settings for this chat and revert to the global defaults?',
-          confirmLabel: 'Reset',
+          title: t('settings.resetTitleChat'),
+          message: t('settings.resetMessageChat'),
+          confirmLabel: t('settings.resetConfirm'),
           icon: 'restart_alt'
         });
         
@@ -5901,20 +6345,18 @@ Core algorithm:
         if (!ok) return;
         clearChatConfig();
         _configCache = getConfig();
-        tavo.utils.toast('Per-chat settings cleared. Using defaults.');
+        tavo.utils.toast(t('toast.resetSettingsChat'));
         renderAll();
       });
-
-
 
       // Reset global settings to defaults
       var resetDefaultsBtn = document.getElementById('sc-cfg-reset-defaults');
       if (resetDefaultsBtn) resetDefaultsBtn.addEventListener('click', async function () {
         var saveBar = document.getElementById('sc-settings-save-bar');
         var ok = await showInlineConfirm(saveBar, {
-          title: 'Reset to Defaults',
-          message: 'Reset all settings to their factory defaults? Custom API config will not be affected.',
-          confirmLabel: 'Reset',
+          title: t('settings.resetTitle'),
+          message: t('settings.resetMessage'),
+          confirmLabel: t('settings.resetConfirm'),
           icon: 'restart_alt'
         });
         if (!ok) return;
@@ -5924,12 +6366,15 @@ Core algorithm:
         for (var k in GLOBAL_ONLY_KEYS) {
           if (GLOBAL_ONLY_KEYS.hasOwnProperty(k) && globalCfg[k] != null) preserved[k] = globalCfg[k];
         }
-        setConfig(Object.assign({}, DEFAULT_SETTINGS, preserved));
+        // Use manifest default_* values (Plugin Settings) as the reset target,
+        // falling back to hardcoded DEFAULT_SETTINGS for any key not set in manifest.
+        var manifestDefs = getManifestDefaults();
+        setConfig(Object.assign({}, DEFAULT_SETTINGS, manifestDefs, preserved));
         clearCustomPrompt();
         clearSecondaryPrompt();
         _configCache = getConfig();
         _settingsDirty = false;
-        tavo.utils.toast('Settings reset to defaults.');
+        tavo.utils.toast(t('toast.resetSettings'));
         renderAll();
       });
 
@@ -5946,6 +6391,7 @@ Core algorithm:
         // Collect form values into a patch object
         var patch = {};
         patch.enabled = document.getElementById('sc-cfg-enabled').checked;
+        patch.noGhostImported = document.getElementById('sc-cfg-noghost-imported').checked;
         patch.pauseSummarization = document.getElementById('sc-cfg-pause').checked;
         patch.disableGhosting = document.getElementById('sc-cfg-noghost').checked;
         patch.noSummarizeVerbatim = document.getElementById('sc-cfg-nosum-verbatim').checked;
@@ -6041,7 +6487,7 @@ Core algorithm:
         var pillEl = document.getElementById('sc-unsaved-pill');
         if (pillEl) pillEl.style.display = 'none';
 
-        tavo.utils.toast(perChat ? 'Chat settings saved.' : t('toast.settingsSaved'));
+        tavo.utils.toast(perChat ? t('toast.chatSettingsSaved') : t('toast.settingsSaved'));
         renderAll();
       });
 
@@ -6113,6 +6559,7 @@ Core algorithm:
             var beforePrune = state.layers[0].length;
             state.layers[0] = state.layers[0].filter(function (sn) {
               if (!sn.turnRange) return true;
+              if (sn.imported) return true; // never prune cross-chat imported snippets
               // Keep snippet only if BOTH endpoints still exist in the chat
               return currentIds[sn.turnRange[0]] && currentIds[sn.turnRange[1]];
             });
@@ -6189,7 +6636,7 @@ Core algorithm:
                 if (!Array.isArray(tsn.tags) || tsn.tags.length < 3) sparseSnippets.push(tsi);
               }
               if (sparseSnippets.length > 0) {
-                tavo.utils.toast('Filling tags for ' + sparseSnippets.length + ' snippet(s)...');
+                tavo.utils.toast(t('toast.fillTags') + sparseSnippets.length + ' snippet(s)...');
                 var tagMsgs = freshMsgs; // already fetched above
                 var tagSettings = settings;
                 var tagFilled = 0;
@@ -6283,6 +6730,295 @@ Core algorithm:
         if (ioTextarea) ioTextarea.value = '';
       }
 
+      // ––––– Archive Modal
+      function openArchiveModal() {
+        var modal = document.getElementById('sc-archive-modal');
+        if (!modal) return;
+        _archiveEditingIdx = null;
+        _archiveFilter = 'all';
+        // Translate static text nodes (title, pill labels) once on first open
+        translateStaticDOM(modal);
+        // Reset filter pills
+        document.querySelectorAll('#sc-archive-modal .sc-arch-pill[data-arch-filter]').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-arch-filter') === 'all');
+        });
+        updateArchiveSortBtn();
+        renderArchiveBody();
+        modal.classList.add('is-open');
+      }
+      function closeArchiveModal() {
+        var modal = document.getElementById('sc-archive-modal');
+        if (modal) modal.classList.remove('is-open');
+        _archiveEditingIdx = null;
+      }
+      function updateArchiveSortBtn() {
+        var btn = document.getElementById('sc-arch-sort-toggle');
+        if (!btn) return;
+        var icon = btn.querySelector('.sc-gicon');
+        btn.title = _archiveSortDesc ? 'Newest first' : 'Oldest first';
+        btn.classList.toggle('is-desc', _archiveSortDesc);
+        if (icon) icon.textContent = _archiveSortDesc ? 'arrow_upward' : 'arrow_downward';
+      }
+      function renderArchiveBody() {
+        var bodyEl = document.getElementById('sc-arch-body');
+        var countEl = document.getElementById('sc-arch-count');
+        if (!bodyEl) return;
+
+        var archive = getArchive();
+        // Exclude entries that are still sitting live in Layer 0 — the archive
+        // view is for memories that have actually left the working stack
+        // (cascaded/promoted away), not a mirror of what's currently active.
+        var liveL0Keys = {};
+        try {
+          var _state = getState();
+          if (_state.layers && _state.layers[0]) {
+            for (var _li = 0; _li < _state.layers[0].length; _li++) {
+              var _tr = _state.layers[0][_li].turnRange;
+              var _sid = _state.layers[0][_li].sid;
+              if (_tr) liveL0Keys['tr:' + _tr[0] + ':' + _tr[1]] = true;
+              if (_sid) liveL0Keys['sid:' + _sid] = true;
+            }
+          }
+        } catch (e) {}
+        archive = archive.filter(function (entry) {
+          if (entry.sid && liveL0Keys['sid:' + entry.sid]) return false;
+          if (entry.turnRange && liveL0Keys['tr:' + entry.turnRange[0] + ':' + entry.turnRange[1]]) return false;
+          return true;
+        });
+        // Sort by turn range (chronological order in the conversation), not
+        // by timestamp — editing an entry shouldn't reshuffle its position.
+        // _archiveSortDesc flips the direction via the sort-toggle button.
+        var sorted = archive.slice().sort(function (a, b) {
+          var aStart = a.turnRange ? a.turnRange[0] : 0;
+          var bStart = b.turnRange ? b.turnRange[0] : 0;
+          var cmp = (aStart !== bStart) ? (aStart - bStart) : ((a.timestamp || 0) - (b.timestamp || 0));
+          return _archiveSortDesc ? -cmp : cmp;
+        });
+
+        // Apply filter
+        var filtered = sorted.filter(function (entry) {
+          if (_archiveFilter === 'active') return !entry.disabled;
+          if (_archiveFilter === 'disabled') return !!entry.disabled;
+          return true;
+        });
+
+        if (countEl) {
+          countEl.textContent = filtered.length !== sorted.length
+            ? t('archive.totalFiltered', {total: sorted.length, shown: filtered.length})
+            : t('archive.total', {total: sorted.length});
+        }
+
+        if (filtered.length === 0) {
+          bodyEl.innerHTML = '<div class="sc-arch-empty">' +
+            (sorted.length === 0 ? t('archive.empty.noEntries') : t('archive.empty.noMatch')) +
+            '</div>';
+          return;
+        }
+
+        var html = '';
+        // Map filtered entries back to their original archive indices for save/delete ops
+        var entryIndices = filtered.map(function (entry) {
+          return sorted.indexOf(entry); // position in sorted; we'll use sid for lookup
+        });
+
+        for (var i = 0; i < filtered.length; i++) {
+          var entry = filtered[i];
+          var sid = entry.sid || '';
+          var isDisabled = !!entry.disabled;
+          var isEditing = (_archiveEditingIdx === sid);
+          var _ex = extractInlineTags(entry.text || '');
+          var _allTags = (entry.tags || []).concat(_ex.inlineTags);
+          var _seen = {}; var _tags = [];
+          for (var ti = 0; ti < _allTags.length; ti++) {
+            var tk = _allTags[ti].toLowerCase();
+            if (!_seen[tk]) { _seen[tk] = true; _tags.push(_allTags[ti]); }
+          }
+          var rangeStr = entry.turnRange ? t('snippet.turns', {start: entry.turnRange[0], end: entry.turnRange[1]}) : '';
+          var dateStr = entry.timestamp ? new Date(entry.timestamp).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+          var editedStr = entry.editedAt ? ' (edited ' + new Date(entry.editedAt).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) + ')' : '';
+
+          html += '<div class="sc-arch-entry' + (isDisabled ? ' is-disabled' : '') + '" data-arch-sid="' + escapeHtml(sid) + '">';
+
+          if (isEditing) {
+            // Edit mode
+            html += '<div class="sc-textarea-wrap"><textarea class="sc-arch-entry-edit" id="sc-arch-edit-text-' + escapeHtml(sid) + '">' + escapeHtml(_ex.text) + '</textarea><div class="sc-resize-handle" title="' + t('preview.dragResize') + '"></div></div>';
+            html += '<div style="display:flex;flex-direction:column;gap:3px;">';
+            html += '<div style="font-size:9.5px;color:rgba(var(--sc-white),0.35);margin-bottom:1px;">' + t('archive.tags.label') + '</div>';
+            html += '<div class="sc-textarea-wrap"><textarea class="sc-arch-tag-edit" id="sc-arch-edit-tags-' + escapeHtml(sid) + '" placeholder="' + escapeHtml(t('archive.tags.placeholder')) + '">' + escapeHtml(_tags.join(', ')) + '</textarea><div class="sc-resize-handle" title="' + t('preview.dragResize') + '"></div></div>';
+            html += '</div>';
+            html += '<div class="sc-arch-edit-actions">';
+            html += '<button class="sc-arch-btn cancel-edit" data-arch-cancel="' + escapeHtml(sid) + '" type="button">' + t('btn.cancel') + '</button>';
+            html += '<button class="sc-arch-btn save-edit" data-arch-save="' + escapeHtml(sid) + '" type="button">' + t('archive.btn.save') + '</button>';
+            html += '</div>';
+          } else {
+            // View mode
+            html += '<div class="sc-arch-entry-text">' + escapeHtml(_ex.text) + '</div>';
+            if (_tags.length > 0) {
+              html += tplTagChips(_tags);
+            }
+            if (isDisabled) {
+              html += '<span class="sc-arch-disabled-badge">' + t('archive.disabledBadge') + '</span>';
+            }
+            html += '<div class="sc-arch-entry-footer">';
+            html += '<span class="sc-arch-entry-meta">' + rangeStr + (rangeStr && dateStr ? ' · ' : '') + dateStr + escapeHtml(editedStr) + (sid ? ' · #' + escapeHtml(sid) : '') + '</span>';
+            html += '<span class="sc-arch-entry-actions">';
+            html += '<button class="sc-arch-btn disable-toggle" data-arch-toggle="' + escapeHtml(sid) + '" title="' + (isDisabled ? t('archive.btn.enable') : t('archive.btn.disable')) + '" type="button"><span class="sc-gicon">' + (isDisabled ? 'visibility' : 'visibility_off') + '</span></button>';
+            // Disabled entries are not editable — re-enable first.
+            if (!isDisabled) {
+              html += '<button class="sc-arch-btn" data-arch-edit="' + escapeHtml(sid) + '" title="' + t('archive.btn.edit') + '" type="button"><span class="sc-gicon">edit</span></button>';
+            }
+            html += '<button class="sc-arch-btn del" data-arch-del="' + escapeHtml(sid) + '" title="' + t('archive.btn.delete') + '" type="button"><span class="sc-gicon">delete</span></button>';
+            html += '</span>';
+            html += '</div>';
+          }
+
+          html += '</div>'; // .sc-arch-entry
+        }
+
+        bodyEl.innerHTML = html;
+        bindResizeHandles();
+
+        // Bind entry-level events
+        bodyEl.querySelectorAll('[data-arch-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-arch-toggle');
+            archiveToggleDisabled(sid);
+          });
+        });
+        bodyEl.querySelectorAll('[data-arch-edit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var editSid = btn.getAttribute('data-arch-edit');
+            var editEntry = archive.filter(function(en){ return en.sid === editSid; })[0];
+            if (editEntry && editEntry.disabled) return; // disabled entries aren't editable
+            _archiveEditingIdx = editSid;
+            renderArchiveBody();
+            // Focus textarea
+            var ta = document.getElementById('sc-arch-edit-text-' + _archiveEditingIdx);
+            if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+          });
+        });
+        bodyEl.querySelectorAll('[data-arch-cancel]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            _archiveEditingIdx = null;
+            renderArchiveBody();
+          });
+        });
+        bodyEl.querySelectorAll('[data-arch-save]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-arch-save');
+            var taEl = document.getElementById('sc-arch-edit-text-' + sid);
+            var tagEl = document.getElementById('sc-arch-edit-tags-' + sid);
+            if (!taEl) return;
+            var newText = taEl.value.trim();
+            if (!newText) return;
+            var newTags = tagEl ? tagEl.value.split(',').map(function(s){return s.trim().toLowerCase();}).filter(Boolean) : [];
+            archiveSaveEdit(sid, newText, newTags);
+          });
+        });
+        bodyEl.querySelectorAll('[data-arch-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-arch-del');
+            var entryEl = btn.closest('.sc-arch-entry');
+            showInlineConfirm(entryEl, {
+              title: t('archive.confirm.delete.title'),
+              message: t('archive.confirm.delete.message'),
+              confirmLabel: t('btn.delete'),
+              icon: 'delete'
+            }).then(function (confirmed) {
+              if (confirmed) archiveDeleteEntry(sid);
+            });
+          });
+        });
+      }
+
+      function archiveToggleDisabled(sid) {
+        var archive = getArchive();
+        var updated = false;
+        for (var i = 0; i < archive.length; i++) {
+          if (archive[i].sid === sid) {
+            archive[i].disabled = !archive[i].disabled;
+            updated = true;
+            break;
+          }
+        }
+        if (updated) {
+          setArchiveFromFlat(archive);
+          // If the entry being toggled off was mid-edit, exit edit mode so
+          // the (now-disabled) entry can't still be sitting in an editable state.
+          if (_archiveEditingIdx === sid) _archiveEditingIdx = null;
+          // Force re-injection so disabled entries are excluded
+          _lastInjectedKey = null;
+          renderArchiveBody();
+          updateInjection().catch(function(e){ console.warn('[sc] archive toggle injection update:', e); });
+        }
+      }
+
+      function archiveSaveEdit(sid, newText, newTags) {
+        var archive = getArchive();
+        var updated = false;
+        for (var i = 0; i < archive.length; i++) {
+          if (archive[i].sid === sid) {
+            if (archive[i].disabled) { _archiveEditingIdx = null; renderArchiveBody(); return; } // disabled entries aren't editable
+            archive[i].text = newText;
+            archive[i].tags = newTags;
+            archive[i].editedAt = Date.now(); // last-edited marker; timestamp (creation/turn order) is left untouched so list order doesn't shuffle on edit
+            updated = true;
+            break;
+          }
+        }
+        if (updated) {
+          setArchiveFromFlat(archive);
+          // Sync to live layer-0 snippet if it still exists (same turnRange)
+          try {
+            var state = getState();
+            if (state.layers && state.layers[0]) {
+              for (var li = 0; li < state.layers[0].length; li++) {
+                if (state.layers[0][li].sid === sid) {
+                  state.layers[0][li].text = newText;
+                  state.layers[0][li].tags = newTags;
+                  saveState(state);
+                  break;
+                }
+              }
+            }
+          } catch(e) {}
+          _lastInjectedKey = null;
+          _archiveEditingIdx = null;
+          renderArchiveBody();
+          tavo.utils.toast(t('archive.toast.updated'));
+          updateInjection().catch(function(e){ console.warn('[sc] archive edit injection update:', e); });
+        }
+      }
+
+      function archiveDeleteEntry(sid) {
+        var archive = getArchive();
+        var idx = -1;
+        for (var i = 0; i < archive.length; i++) {
+          if (archive[i].sid === sid) { idx = i; break; }
+        }
+        if (idx === -1) return;
+        var entry = archive[idx];
+        // Tombstone so it's never re-imported
+        if (entry.text) _deletedSnippetTexts[entry.text] = true;
+        archive.splice(idx, 1);
+        setArchiveFromFlat(archive);
+        // Also remove from live layers if present
+        try {
+          var state = getState();
+          if (state.layers) {
+            for (var li = 0; li < state.layers.length; li++) {
+              if (!state.layers[li]) continue;
+              state.layers[li] = state.layers[li].filter(function(sn){ return sn.sid !== sid; });
+            }
+            saveState(state);
+          }
+        } catch(e) {}
+        _lastInjectedKey = null;
+        renderArchiveBody();
+        tavo.utils.toast(t('archive.toast.deleted'));
+        updateInjection().catch(function(e){ console.warn('[sc] archive delete injection update:', e); });
+      }
+
       function openExportModal() {
         var state = getState();
         var exportObj = Object.assign({}, state, {
@@ -6294,6 +7030,7 @@ Core algorithm:
         ioConfirmBtn.style.display = 'none';
         ioCopyBtn.style.display = '';
         ioDownloadBtn.style.display = '';
+        if (ioLoadFileBtn) ioLoadFileBtn.style.display = 'none';
         ioTextarea.readOnly = true;
         ioTextarea.value = data;
         ioModal.classList.add('is-open');
@@ -6304,6 +7041,7 @@ Core algorithm:
         ioHint.textContent = t('io.importHint');
         ioCopyBtn.style.display = 'none';
         ioDownloadBtn.style.display = 'none';
+        if (ioLoadFileBtn) ioLoadFileBtn.style.display = '';
         ioConfirmBtn.style.display = '';
         ioTextarea.readOnly = false;
         ioTextarea.value = '';
@@ -6326,15 +7064,124 @@ Core algorithm:
           var state = getState();
           var msgs = await getAllMessages();
           await unghostAllMessages(msgs);
-          state.layers = data.layers;
-          state.summarizedUpTo = data.summarizedUpTo != null ? data.summarizedUpTo: -1;
-          state.ghostedIds = Array.isArray(data.ghostedIds) ? data.ghostedIds: [];
+          // Re-fetch after unghosting so the snapshot reflects current hidden state
+          // and includes any messages that were previously hidden from the list.
+          msgs = await getAllMessages();
+          // Remap every snippet in every layer to real current-chat message IDs,
+          // and mark them all imported:true so repair passes never prune them.
+          var assistantMsgs = msgs.filter(function (m) {
+            return m.role === 'assistant' && m.content && m.content.trim().length > 0;
+          });
+          // Remap turnRange for every snippet in every layer to real current-chat
+          // message IDs. L0: each snippet maps 1:1 to an assistant turn by position.
+          // L1+: each snippet's turnRange spans the first→last assistant message
+          // covered by its L0 leaf turns, derived by counting leaf turns per snippet
+          // to know which positional slice of assistantMsgs it covers.
+          function countLeafTurns(sn, layerIdx, layers) {
+            if (!sn) return 0;
+            if (layerIdx === 0) return 1;
+            if (sn.mergedSids && sn.mergedSids.length > 0) {
+              var childLayer = Array.isArray(layers[layerIdx - 1]) ? layers[layerIdx - 1] : [];
+              var sidMap = {};
+              for (var ci = 0; ci < childLayer.length; ci++) {
+                if (childLayer[ci] && childLayer[ci].sid) sidMap[childLayer[ci].sid] = childLayer[ci];
+              }
+              var total = 0;
+              for (var si2 = 0; si2 < sn.mergedSids.length; si2++) {
+                var child = sidMap[sn.mergedSids[si2]];
+                total += child ? countLeafTurns(child, layerIdx - 1, layers) : 1;
+              }
+              return total;
+            }
+            return sn.mergedCount ? sn.mergedCount : 1;
+          }
+          var rawLayers = data.layers || [];
+          // Pass 1: remap L0 turnRanges by position (snippet[i] → assistantMsgs[i]).
+          var remappedLayers = rawLayers.map(function (layer, li) {
+            if (!Array.isArray(layer)) return layer;
+            return layer.map(function (sn, si) {
+              if (!sn) return sn;
+              var patch = { imported: true };
+              if (li === 0) {
+                var aMsg = assistantMsgs[si];
+                if (aMsg) patch.turnRange = [aMsg.id, aMsg.id];
+              }
+              return Object.assign({}, sn, patch);
+            });
+          });
+          // Pass 2: remap L1+ turnRanges using L0's already-remapped IDs.
+          // Each L1+ snippet covers a contiguous slice of L0 snippets; use a
+          // per-layer cursor to track which L0 offset each higher-layer snippet starts at.
+          for (var rli = 1; rli < remappedLayers.length; rli++) {
+            var thisLayer = Array.isArray(remappedLayers[rli]) ? remappedLayers[rli] : [];
+            var l0Cursor = 0;
+            for (var rsi = 0; rsi < thisLayer.length; rsi++) {
+              var rsn = thisLayer[rsi];
+              if (!rsn) { continue; }
+              var leafCount = countLeafTurns(rsn, rli, rawLayers);
+              var firstL0 = Array.isArray(remappedLayers[0]) ? remappedLayers[0][l0Cursor] : null;
+              var lastL0  = Array.isArray(remappedLayers[0]) ? remappedLayers[0][Math.min(l0Cursor + leafCount - 1, remappedLayers[0].length - 1)] : null;
+              if (firstL0 && firstL0.turnRange && lastL0 && lastL0.turnRange) {
+                thisLayer[rsi] = Object.assign({}, rsn, { turnRange: [firstL0.turnRange[0], lastL0.turnRange[1]] });
+              }
+              l0Cursor += leafCount;
+            }
+          }
+          var importedL0Count = Array.isArray(remappedLayers[0]) ? remappedLayers[0].length : 0;
+          state.layers = remappedLayers;
+          state.ghostedIds = [];
+          state.summarizedUpTo = -1;
           saveState(state);
           if (Array.isArray(data.archive)) {
             setArchiveFromFlat(data.archive);
           }
-          if (state.summarizedUpTo >= 0) {
-            await ghostMessagesUpTo(state.summarizedUpTo, msgs);
+          // Ghost exactly as many assistant turns as there are L0 imported snippets.
+          var settings = await getEffectiveSettings();
+          if (importedL0Count > 0 && !settings.noGhostImported) {
+            var ghostedSet = {};
+            var ghostedIds = [];
+            var assistantCount = 0;
+            for (var mi = 0; mi < msgs.length && assistantCount < importedL0Count; mi++) {
+              var m = msgs[mi];
+              if (m.role !== 'assistant') continue;
+              if (!m.content || !m.content.trim()) continue;
+              assistantCount++;
+              if (!ghostedSet[m.id]) {
+                if (!settings.disableGhosting) {
+                  try { await tavo.message.update({ id: m.id, content: m.content, hidden: true }); } catch (e) {}
+                }
+                ghostedSet[m.id] = true;
+                ghostedIds.push(m.id);
+              }
+              // Also ghost preceding consecutive user turns
+              for (var p = mi - 1; p >= 0 && msgs[p].role === 'user'; p--) {
+                var prevM = msgs[p];
+                if (!ghostedSet[prevM.id]) {
+                  if (!settings.disableGhosting) {
+                    try { await tavo.message.update({ id: prevM.id, content: prevM.content, hidden: true }); } catch (e) {}
+                  }
+                  ghostedSet[prevM.id] = true;
+                  ghostedIds.push(prevM.id);
+                }
+              }
+            }
+            // Point summarizedUpTo at the last ghosted assistant message
+            var newSummarizedUpTo = -1;
+            for (var gi = ghostedIds.length - 1; gi >= 0; gi--) {
+              for (var mj = 0; mj < msgs.length; mj++) {
+                if (msgs[mj].id === ghostedIds[gi] && msgs[mj].role === 'assistant') {
+                  newSummarizedUpTo = msgs[mj].id; break;
+                }
+              }
+              if (newSummarizedUpTo !== -1) break;
+            }
+            state = getState();
+            state.ghostedIds = ghostedIds;
+            state.summarizedUpTo = newSummarizedUpTo;
+            // Sync lastMessageCount to the live chat total so sinceCount
+            // (lastMessageCount - ghostedIds.length) reflects reality after import.
+            try { state.lastMessageCount = await tavo.message.count(); } catch (e) {}
+            saveState(state);
           }
           await updateInjection();
           tavo.utils.toast(t('toast.memoryImported'));
@@ -6377,6 +7224,24 @@ Core algorithm:
             tavo.utils.toast(t('toast.downloadFailed', {err: (e && e.message ? e.message: e)}));
           }
         });
+
+        if (ioLoadFileBtn) {
+          ioLoadFileBtn.addEventListener('click', async function () {
+            try {
+              var imported = await tavo.file.import({ extensions: ['json'], conflict: 'overwrite' });
+              if (!imported || !imported.length) return;
+              var file = imported[0];
+              var text = await tavo.file.load(file.path);
+              if (text == null) { tavo.utils.toast(t('toast.fileReadFail')); return; }
+              ioTextarea.value = text;
+              ioTextarea.focus();
+              // Clean up the temp file from chat storage
+              try { await tavo.file.delete(file.path); } catch (e) {}
+            } catch (e) {
+              tavo.utils.toast(t('toast.fileLoadFail') + (e && e.message ? e.message : e));
+            }
+          });
+        }
 
         if (ioConfirmBtn) ioConfirmBtn.addEventListener('click', function () {
           var text = ioTextarea.value.trim();
@@ -6494,6 +7359,20 @@ Core algorithm:
         }
       });
 
+      // Collapsible snippet layer headers (Layer 0, Layer 1, ...)
+      var layerHeaders = body.querySelectorAll('.sc-snippet-layer-title[data-layer]');
+      for (var li = 0; li < layerHeaders.length; li++) {
+        layerHeaders[li].addEventListener('click', function (e) {
+          var header = e.currentTarget;
+          var layerIdx = header.getAttribute('data-layer');
+          var isOpen = _layerOpen[layerIdx] !== false;
+          _layerOpen[layerIdx] = !isOpen;
+          header.classList.toggle('is-open', !isOpen);
+          var layerBody = header.parentElement.querySelector('.sc-snippet-layer-body[data-layer="' + layerIdx + '"]');
+          if (layerBody) layerBody.classList.toggle('is-open', !isOpen);
+        });
+      }
+
       // Snippet text click → edit
       var snippetTexts = body.querySelectorAll('.sc-snippet-text');
       for (var i = 0; i < snippetTexts.length; i++) {
@@ -6513,7 +7392,7 @@ Core algorithm:
           textarea.value = sn.text;
           var handle = document.createElement('div');
           handle.className = 'sc-resize-handle';
-          handle.title = 'Drag to resize';
+          handle.title = t('preview.dragResize');
           wrap.appendChild(textarea);
           wrap.appendChild(handle);
           // Switch parent snippet row to column so textarea spans full width
@@ -6530,24 +7409,32 @@ Core algorithm:
           async function saveEdit() {
             if (saved) return;
             saved = true;
-            var newText = textarea.value.trim();
-            if (newText && newText !== sn.text) {
-              sn.text = newText;
-              // sid and turnRange (message/promotion IDs) are intentionally
-              // preserved — only the display text changes.
-              // custom=true is only set for user-created snippets (no turnRange).
-              // SC-generated snippets keep their SC identity even after a text edit.
-              sn.timestamp = Date.now();
-              if (!sn.turnRange) sn.custom = true;
-              saveState(state);
-              // Reset the fingerprint BEFORE updateInjection() so the
-              // reconciliation block (which guards on _lastInjectedKey !== null)
-              // is skipped and cannot revert the edit from stale LTM content.
-              _lastInjectedKey = null;
-              await updateInjection();
-              tavo.utils.toast(t('toast.snippetUpdated'));
+            try {
+              var newText = textarea.value.trim();
+              if (newText && newText !== sn.text) {
+                sn.text = newText;
+                // sid and turnRange (message/promotion IDs) are intentionally
+                // preserved — only the display text changes.
+                // custom=true is only set for user-created snippets (no turnRange).
+                // SC-generated snippets keep their SC identity even after a text edit.
+                sn.timestamp = Date.now();
+                if (!sn.turnRange) sn.custom = true;
+                saveState(state);
+                // Reset the fingerprint BEFORE updateInjection() so the
+                // reconciliation block (which guards on _lastInjectedKey !== null)
+                // is skipped and cannot revert the edit from stale LTM content.
+                _lastInjectedKey = null;
+                await updateInjection(state);
+                tavo.utils.toast(t('toast.snippetUpdated'));
+              }
+            } catch (e) {
+              // Even if saving/injection fails, we must still fall through to
+              // renderAll() below so the textarea/is-editing state doesn't get
+              // stuck on screen requiring a reload.
+              console.error('[sc] saveEdit failed:', e);
+            } finally {
+              renderAll();
             }
-            renderAll();
           }
           textarea.addEventListener('blur', saveEdit);
           textarea.addEventListener('keydown', function (e) {
@@ -6588,6 +7475,9 @@ Core algorithm:
           // until SC writes the next injection cycle).
           _deletedSnippetTexts[layer[snippetIdx].text] = true;
           _lastInjectedKey = null; // force write-through on next updateInjection
+          // Remove the matching archive entry so it can never resurface as a
+          // triggered memory after being explicitly deleted.
+          try { removeArchiveEntry(layer[snippetIdx]); } catch (e) { console.warn('[sc] removeArchiveEntry failed:', e); }
           layer.splice(snippetIdx, 1);
           // Recalculate summarizedUpTo if layer 0 changed
           if (layerIdx === 0 && state.layers[0] && state.layers[0].length > 0) {
@@ -6602,7 +7492,7 @@ Core algorithm:
             state.summarizedUpTo = -1;
           }
           saveState(state);
-          await updateInjection();
+          await updateInjection(state);
           tavo.utils.toast(t('toast.snippetDeleted'));
           renderAll();
         });
@@ -6624,9 +7514,9 @@ Core algorithm:
           saveState(state);
           renderAll();
           if (sn.pinned) {
-            tavo.utils.toast('⚠️ Snippet pinned — will never be promoted or auto-removed');
+            tavo.utils.toast(t('toast.pinnedSnippet'));
           } else {
-            tavo.utils.toast('Snippet unpinned — eligible for promotion');
+            tavo.utils.toast(t('toast.unpinnedSnippet'));
           }
         });
       }
@@ -6836,7 +7726,7 @@ Core algorithm:
             }
             saveState(state);
             _lastInjectedKey = null; // force updateInjection to write fresh, skip stale-LTM reconciliation
-            await updateInjection();
+            await updateInjection(state);
             tavo.utils.toast(t('toast.snippetRegenerated'));
           } catch (e) {
             if (!e || e.message !== 'abort') console.error('[sc] redo failed:', e);
@@ -6916,10 +7806,11 @@ Core algorithm:
       });
     }
     function bindResizeHandles() {
-      // Search both the scrollable body and the sticky footer
+      // Search the scrollable body, the sticky footer, and the archive modal
       var containers = [
         document.getElementById('sc-body'),
-        document.getElementById('sc-sticky-footer-scroll')
+        document.getElementById('sc-sticky-footer-scroll'),
+        document.getElementById('sc-arch-body')
       ];
       containers.forEach(function (panel) {
         if (!panel) return;
@@ -6985,6 +7876,7 @@ Core algorithm:
       function () {
         _configCache = getConfig();
         applyFabVisibility();
+        translateStaticDOM(overlay);
         if (_panelOpen) renderAll();
       });
 
@@ -7041,4 +7933,5 @@ Core algorithm:
       startPolling();
     })();
   })();
+
 </script>
