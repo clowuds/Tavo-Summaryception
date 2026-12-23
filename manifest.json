@@ -1,0 +1,1434 @@
+{
+    "specVersion": 2,
+    "id": "com.bitbear.summaryception",
+    "name": {
+        "$t": "plugin.name"
+    },
+    "version": "9.5.9",
+    "entry": "actions.js",
+    "author": "Clowud & Sandwichers",
+    "cover": "cover.png",
+    "releaseNotes": {
+        "$t": "releaseNotes.9_5_9"
+    },
+    "description": {
+        "$t": "plugin.description"
+    },
+    "localization": {
+        "defaultLocale": "en",
+        "resources": {
+            "en": "locales/en.json",
+            "es": "locales/es.json",
+            "zh-CN": "locales/zh-CN.json"
+        }
+    },
+    "minAppVersion": "1.12.0",
+    "permissions": [
+        "generate",
+        "variable",
+        "message",
+        "network",
+        "input",
+        "file",
+        "tts"
+    ],
+    "contributes": {
+        "inputActions": [
+            {
+                "id": "sc-open-panel",
+                "label": {
+                    "$t": "actions.openPanel"
+                }
+            },
+            {
+                "id": "sc-force",
+                "label": {
+                    "$t": "actions.force"
+                }
+            },
+            {
+                "id": "sc-stop",
+                "label": {
+                    "$t": "actions.stop"
+                }
+            },
+            {
+                "id": "sc-clear",
+                "label": {
+                    "$t": "actions.clear"
+                }
+            }
+        ],
+        "sidebar": [
+            {
+                "id": "sc-open-panel",
+                "label": {
+                    "$t": "sidebar.openPanel"
+                }
+            },
+            {
+                "id": "sc-force",
+                "label": {
+                    "$t": "sidebar.force"
+                }
+            },
+            {
+                "id": "sc-stop",
+                "label": {
+                    "$t": "sidebar.stop"
+                }
+            },
+            {
+                "id": "sc-clear",
+                "label": {
+                    "$t": "sidebar.clear"
+                }
+            }
+        ],
+        "lastMessageActions": [
+            {
+                "id": "sc-remember",
+                "label": {
+                    "$t": "actions.remember"
+                },
+                "icon": "icons/sc-remember.png",
+                "role": "character"
+            },
+            {
+                "id": "sc-recall",
+                "label": {
+                    "$t": "actions.recall"
+                },
+                "icon": "icons/sc-recall.png",
+                "role": "any"
+            }
+        ],
+        "htmlFragments": [
+            {
+                "id": "summaryception-panel",
+                "src": "ui/panel-sc.html",
+                "mount": "/chat/body/end"
+            }
+        ],
+        "settings": {
+            "schema": [
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.lorebookWarning.text"
+                    },
+                    "icon": "warning"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.interface"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "iphoneMode",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.iphoneMode.label"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "outputLanguage",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.outputLanguage.label"
+                    },
+                    "description": {
+                        "$t": "settings.outputLanguage.desc"
+                    },
+                    "default": "auto",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.auto"
+                            }
+                        },
+                        {
+                            "value": "English",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.English"
+                            }
+                        },
+                        {
+                            "value": "Spanish",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Spanish"
+                            }
+                        },
+                        {
+                            "value": "French",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.French"
+                            }
+                        },
+                        {
+                            "value": "German",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.German"
+                            }
+                        },
+                        {
+                            "value": "Indonesian",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Indonesian"
+                            }
+                        },
+                        {
+                            "value": "Italian",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Italian"
+                            }
+                        },
+                        {
+                            "value": "Portuguese",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Portuguese"
+                            }
+                        },
+                        {
+                            "value": "Russian",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Russian"
+                            }
+                        },
+                        {
+                            "value": "Chinese",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Chinese"
+                            }
+                        },
+                        {
+                            "value": "Japanese",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Japanese"
+                            }
+                        },
+                        {
+                            "value": "Korean",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Korean"
+                            }
+                        },
+                        {
+                            "value": "Arabic",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Arabic"
+                            }
+                        },
+                        {
+                            "value": "Dutch",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Dutch"
+                            }
+                        },
+                        {
+                            "value": "Polish",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Polish"
+                            }
+                        },
+                        {
+                            "value": "Swedish",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Swedish"
+                            }
+                        },
+                        {
+                            "value": "Turkish",
+                            "label": {
+                                "$t": "settings.outputLanguage.opt.Turkish"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "hideFab",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.hideFab.label"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "fixedFab",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.fixedFab.label"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "fabUnderLastMessage",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.fabUnderLastMessage.label"
+                    },
+                    "description": {
+                        "$t": "settings.fabUnderLastMessage.desc"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "hideMessageActions",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.hideMessageActions.label"
+                    },
+                    "description": {
+                        "$t": "settings.hideMessageActions.desc"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "perChatSettings",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.perChatSettings.label"
+                    },
+                    "description": {
+                        "$t": "settings.perChatSettings.tip"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "slashCommands",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.slashCommands.label"
+                    },
+                    "description": {
+                        "$t": "settings.slashCommands.desc"
+                    },
+                    "default": true
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.summary"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.defaultsInfo.text"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_enabled",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.enabled.label"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_toastNotifications",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.toastNotifications.label"
+                    },
+                    "description": {
+                        "$t": "settings.toastNotifications.desc"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_embeddingMaxRetry",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.embeddingMaxRetry.label"
+                    },
+                    "description": {
+                        "$t": "settings.embeddingMaxRetry.desc"
+                    },
+                    "min": 0,
+                    "max": 5,
+                    "step": 1,
+                    "default": 2
+                },
+                {
+                    "key": "default_noGhostImported",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.noGhostImported.label"
+                    },
+                    "description": {
+                        "$t": "settings.noGhostImported.tip"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "default_pauseSummarization",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.pauseSummarization.label"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "default_disableGhosting",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.disableGhosting.label"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "default_noRehideUnhidden",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.norehide.label"
+                    },
+                    "description": {
+                        "$t": "settings.norehide.desc"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "default_noSummarizeVerbatim",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.noSummarizeVerbatim.label"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "autoEnableLtm",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.autoEnableLtm.label"
+                    },
+                    "description": {
+                        "$t": "settings.autoEnableLtm.tip"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "default_secondaryPromptEnabled",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.secondaryPromptEnabled.label"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_autoRepair",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.autoRepair.label"
+                    },
+                    "default": false
+                },
+                {
+                    "key": "default_verbatimTurns",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.verbatimTurns.label"
+                    },
+                    "min": 1,
+                    "max": 20,
+                    "step": 1,
+                    "default": 2
+                },
+                {
+                    "key": "default_tagsPerSnippet",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.tagsPerSnippet.label"
+                    },
+                    "description": {
+                        "$t": "settings.tagsPerSnippet.desc"
+                    },
+                    "min": 1,
+                    "max": 12,
+                    "step": 1,
+                    "default": 5
+                },
+                {
+                    "key": "default_turnsPerSummary",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.turnsPerSummary.label"
+                    },
+                    "min": 1,
+                    "max": 10,
+                    "step": 1,
+                    "default": 2
+                },
+                {
+                    "key": "default_snippetsPerLayer",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.snippetsPerLayer.label"
+                    },
+                    "min": 5,
+                    "max": 100,
+                    "step": 5,
+                    "default": 20
+                },
+                {
+                    "key": "default_snippetsPerPromotion",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.snippetsPerPromotion.label"
+                    },
+                    "min": 1,
+                    "max": 10,
+                    "step": 1,
+                    "default": 3
+                },
+                {
+                    "key": "default_snippetsKeptAfterPromotion",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.snippetsKeptAfterPromotion.label"
+                    },
+                    "min": 0,
+                    "max": 50,
+                    "step": 1,
+                    "default": 5
+                },
+                {
+                    "key": "default_maxLayers",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.maxLayers.label"
+                    },
+                    "min": 1,
+                    "max": 100,
+                    "step": 1,
+                    "default": 10
+                },
+                {
+                    "key": "default_autoRepairInterval",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.autoRepairInterval.label"
+                    },
+                    "min": 1,
+                    "max": 20,
+                    "step": 1,
+                    "default": 5,
+                    "when": "config.default_autoRepair"
+                },
+                {
+                    "key": "default_promptPreset",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.promptPreset.label"
+                    },
+                    "default": "narrative",
+                    "options": [
+                        {
+                            "value": "narrative",
+                            "label": {
+                                "$t": "settings.promptPreset.narrative"
+                            }
+                        },
+                        {
+                            "value": "gamestate",
+                            "label": {
+                                "$t": "settings.promptPreset.gamestate"
+                            }
+                        },
+                        {
+                            "value": "custom",
+                            "label": {
+                                "$t": "settings.promptPreset.custom"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "default_secondaryPromptPreset",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.secondaryPromptPreset.label"
+                    },
+                    "default": "light",
+                    "options": [
+                        {
+                            "value": "light",
+                            "label": {
+                                "$t": "settings.secondaryPromptPreset.light"
+                            }
+                        },
+                        {
+                            "value": "heavy",
+                            "label": {
+                                "$t": "settings.secondaryPromptPreset.heavy"
+                            }
+                        },
+                        {
+                            "value": "custom",
+                            "label": {
+                                "$t": "settings.secondaryPromptPreset.custom"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "default_customPrompt",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.customPrompt.label"
+                    },
+                    "default": "",
+                    "when": "config.default_promptPreset == 'custom'"
+                },
+                {
+                    "key": "default_secondaryPrompt",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.secondaryPrompt.label"
+                    },
+                    "default": "",
+                    "when": "config.default_secondaryPromptPreset == 'custom'"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.stripPatterns.desc"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "stripPatterns",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.stripPatterns.label"
+                    },
+                    "placeholder": {
+                        "$t": "settings.stripPatterns.placeholder"
+                    },
+                    "default": ""
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.triggered"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_triggeredMemoriesEnabled",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.triggeredMemoriesEnabled.label"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_recallMode",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.recallMode.label"
+                    },
+                    "description": {
+                        "$t": "settings.recallMode.desc"
+                    },
+                    "default": "auto",
+                    "when": "config.default_triggeredMemoriesEnabled",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": {
+                                "$t": "settings.recallMode.auto"
+                            }
+                        },
+                        {
+                            "value": "vectors",
+                            "label": {
+                                "$t": "settings.recallMode.vectors"
+                            }
+                        },
+                        {
+                            "value": "tags",
+                            "label": {
+                                "$t": "settings.recallMode.tags"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "default_triggeredMemoryLookback",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.triggeredMemoryLookback.label"
+                    },
+                    "min": 1,
+                    "max": 20,
+                    "step": 1,
+                    "default": 4,
+                    "when": "config.default_triggeredMemoriesEnabled"
+                },
+                {
+                    "key": "default_triggeredMemoryCap",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.triggeredMemoryCap.label"
+                    },
+                    "min": 1,
+                    "max": 50,
+                    "step": 1,
+                    "default": 3,
+                    "when": "config.default_triggeredMemoriesEnabled"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.memory"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.memoryDefaultsInfo.text"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_memoryEnabled",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.memoryEnabled.label"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_memoryPaused",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.memoryPaused.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryPaused.desc"
+                    },
+                    "default": false,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryUseScSnippets",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.memoryUseScSnippets.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryUseScSnippets.tip"
+                    },
+                    "default": true,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryReadCharCard",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.memoryReadCharCard.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryReadCharCard.tip"
+                    },
+                    "default": true,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryReadPersonaCard",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.memoryReadPersonaCard.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryReadPersonaCard.tip"
+                    },
+                    "default": true,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryDedupeJs",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.memoryDedupeJs.label"
+                    },
+                    "description": {
+                        "$t": "settings.mem.dedupeJs.desc"
+                    },
+                    "default": false,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryLorebooks",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.memoryLorebooks.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryLorebooks.desc"
+                    },
+                    "default": "off",
+                    "when": "config.default_memoryEnabled",
+                    "options": [
+                        {
+                            "value": "off",
+                            "label": {
+                                "$t": "settings.memoryLorebooks.off"
+                            }
+                        },
+                        {
+                            "value": "import",
+                            "label": {
+                                "$t": "settings.memoryLorebooks.import"
+                            }
+                        },
+                        {
+                            "value": "importAndDetach",
+                            "label": {
+                                "$t": "settings.memoryLorebooks.importAndDetach"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.memoryCustomCategories.desc"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_memoryCustomCategories",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.memoryCustomCategories.label"
+                    },
+                    "placeholder": {
+                        "$t": "settings.memoryCustomCategories.placeholder"
+                    },
+                    "default": "",
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryRunEvery",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.memoryRunEvery.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryRunEvery.desc"
+                    },
+                    "min": 1,
+                    "max": 5,
+                    "step": 1,
+                    "default": 1,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryConsolidateEvery",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.memoryConsolidateEvery.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryConsolidateEvery.desc"
+                    },
+                    "min": 5,
+                    "max": 50,
+                    "step": 1,
+                    "default": 10,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryMaxEntries",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.memoryMaxEntries.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryMaxEntries.desc"
+                    },
+                    "min": 50,
+                    "max": 400,
+                    "step": 10,
+                    "default": 150,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryRecallCap",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.memoryRecallCap.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryRecallCap.desc"
+                    },
+                    "min": 0,
+                    "max": 20,
+                    "step": 1,
+                    "default": 8,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryContextTurns",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.memoryContextTurns.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryContextTurns.desc"
+                    },
+                    "min": 1,
+                    "max": 20,
+                    "step": 1,
+                    "default": 4,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryTagsPerEntry",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.memoryTagsPerEntry.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryTagsPerEntry.desc"
+                    },
+                    "min": 1,
+                    "max": 12,
+                    "step": 1,
+                    "default": 5,
+                    "when": "config.default_memoryEnabled"
+                },
+                {
+                    "key": "default_memoryContextMode",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.memoryContextMode.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryContextMode.desc"
+                    },
+                    "default": "auto",
+                    "when": "config.default_memoryEnabled",
+                    "options": [
+                        {
+                            "value": "auto",
+                            "label": {
+                                "$t": "settings.recallMode.auto"
+                            }
+                        },
+                        {
+                            "value": "llm",
+                            "label": {
+                                "$t": "settings.memoryContextMode.llm"
+                            }
+                        },
+                        {
+                            "value": "vectors",
+                            "label": {
+                                "$t": "settings.recallMode.vectors"
+                            }
+                        },
+                        {
+                            "value": "tags",
+                            "label": {
+                                "$t": "settings.recallMode.tags"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "default_memoryPromptPreset",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.memoryPromptPreset.label"
+                    },
+                    "description": {
+                        "$t": "settings.memoryPromptPreset.desc"
+                    },
+                    "default": "default",
+                    "when": "config.default_memoryEnabled",
+                    "options": [
+                        {
+                            "value": "default",
+                            "label": {
+                                "$t": "settings.memoryPromptPreset.default"
+                            }
+                        },
+                        {
+                            "value": "custom",
+                            "label": {
+                                "$t": "settings.memoryPromptPreset.custom"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "default_memoryCustomPrompt",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.memoryCustomPrompt.label"
+                    },
+                    "placeholder": {
+                        "$t": "settings.memoryCustomPrompt.placeholder"
+                    },
+                    "default": "",
+                    "when": "config.default_memoryEnabled && config.default_memoryPromptPreset == 'custom'"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.global"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_similarityThreshold",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.similarityThreshold.label"
+                    },
+                    "description": {
+                        "$t": "settings.similarityThreshold.desc"
+                    },
+                    "min": 0.05,
+                    "max": 0.95,
+                    "step": 0.05,
+                    "default": 0.45
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.stripPatterns.desc"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_stripPatterns",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.stripPatterns.label"
+                    },
+                    "placeholder": {
+                        "$t": "settings.stripPatterns.placeholder"
+                    },
+                    "default": "/<(think|thinking|reasoning|thought)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi\n/<details\\b[^>]*>[\\s\\S]*?<\\/details\\s*>/gi\n/<!--[\\s\\S]*?-->/g"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.rerollPhrases.desc"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_rerollPhrases",
+                    "type": "textarea",
+                    "label": {
+                        "$t": "settings.rerollPhrases.label"
+                    },
+                    "placeholder": {
+                        "$t": "settings.rerollPhrases.placeholder"
+                    },
+                    "default": "/\\bI(?:'m| am) (?:sorry|afraid),? but\\b/i\n/\\bI (?:can(?:'|no)t|won't|am (?:not able|unable)) (?:help|assist|continue|provide|create|write|generate|engage|comply|fulfill|produce)\\b/i\n/\\bI(?:'m| am) not (?:able|comfortable|going) to\\b/i\n/\\bI (?:must|have to|need to) (?:decline|refuse|stop)\\b/i\n/\\bas an AI\\b/i\n/\\bas a (?:large )?language model\\b/i\n/\\bI don't feel comfortable\\b/i\n/\\bthis (?:request|content|scenario) (?:violates|goes against|is against)\\b/i\n/\\b(?:content|usage|safety) (?:policy|policies|guidelines)\\b/i\n/\\bI(?:'d| would) be happy to help with (?:something else|a different)\\b/i\n/\\blet's (?:keep (?:things|it)|steer|redirect|change the (?:subject|topic))\\b/i\n/\\b(?:instead|alternatively),? (?:I can|perhaps we could|how about)\\b/i\n/\\bI (?:apologize|apologise),? but\\b/i\n/\\bnot (?:appropriate|something I can)\\b/i\n/\\b(?:harmful|explicit|inappropriate) content\\b/i\n/\\bI (?:can't|cannot) (?:roleplay|role-play|depict|portray|describe) (?:that|this)\\b/i\n/\\b(?:out of character|OOC)\\b.*\\b(?:can't|cannot|won't)\\b/i\n/^\\s*(?:I'm sorry|Sorry)[,.]/im"
+                },
+                {
+                    "key": "default_rerollMax",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.rerollMax.label"
+                    },
+                    "description": {
+                        "$t": "settings.rerollMax.desc"
+                    },
+                    "min": 0,
+                    "max": 5,
+                    "step": 1,
+                    "default": 2
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.decision"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.decision.desc"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_decisionEnabled",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.decision.label"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_decisionRerollSnippet",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.decisionRerollSnippet.label"
+                    },
+                    "description": {
+                        "$t": "settings.decisionRerollSnippet.desc"
+                    },
+                    "default": true,
+                    "when": "config.default_decisionEnabled"
+                },
+                {
+                    "key": "default_decisionRerollThreshold",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.decisionThreshold.label"
+                    },
+                    "min": 50,
+                    "max": 100,
+                    "step": 5,
+                    "default": 75,
+                    "when": "config.default_decisionEnabled"
+                },
+                {
+                    "key": "default_decisionRerollMax",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.decisionRerollMax.label"
+                    },
+                    "min": 1,
+                    "max": 5,
+                    "step": 1,
+                    "default": 1,
+                    "when": "config.default_decisionEnabled"
+                },
+                {
+                    "key": "default_decisionDedupe",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.decisionDedupe.label"
+                    },
+                    "description": {
+                        "$t": "settings.decisionDedupe.desc"
+                    },
+                    "default": false,
+                    "when": "config.default_decisionEnabled"
+                },
+                {
+                    "key": "default_decisionDedupeThreshold",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.decisionThreshold.label"
+                    },
+                    "min": 50,
+                    "max": 100,
+                    "step": 5,
+                    "default": 75,
+                    "when": "config.default_decisionEnabled"
+                },
+                {
+                    "key": "default_decisionVotes",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.decisionVotes.label"
+                    },
+                    "description": {
+                        "$t": "settings.decisionVotes.desc"
+                    },
+                    "min": 1,
+                    "max": 5,
+                    "step": 2,
+                    "default": 1,
+                    "when": "config.default_decisionEnabled"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.helper"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.helperDefaultsInfo.text"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "default_helperEnabled",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.helperEnabled.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperEnabled.desc"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "default_helperShowThinking",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.helperShowThinking.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperShowThinking.desc"
+                    },
+                    "default": true,
+                    "when": "config.default_helperEnabled"
+                },
+                {
+                    "key": "default_helperExchanges",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.helperExchanges.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperExchanges.desc"
+                    },
+                    "min": 0,
+                    "max": 10,
+                    "step": 1,
+                    "default": 4,
+                    "when": "config.default_helperEnabled"
+                },
+                {
+                    "key": "default_helperRounds",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.helperRounds.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperRounds.desc"
+                    },
+                    "min": 1,
+                    "max": 20,
+                    "step": 1,
+                    "default": 3,
+                    "when": "config.default_helperEnabled"
+                },
+                {
+                    "key": "default_helperBudgetMode",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.helperBudget.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperBudget.desc"
+                    },
+                    "default": "verbatim",
+                    "options": [
+                        {
+                            "value": "verbatim",
+                            "label": {
+                                "$t": "settings.helperBudget.verbatim"
+                            }
+                        },
+                        {
+                            "value": "chars",
+                            "label": {
+                                "$t": "settings.helperBudget.chars"
+                            }
+                        }
+                    ],
+                    "when": "config.default_helperEnabled"
+                },
+                {
+                    "key": "default_helperMessageBudget",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.helperMessageBudget.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperMessageBudget.desc"
+                    },
+                    "min": 1000,
+                    "max": 20000,
+                    "step": 1000,
+                    "default": 6000,
+                    "when": "config.default_helperEnabled && config.default_helperBudgetMode == 'chars'"
+                },
+                {
+                    "key": "default_helperEntriesMode",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.helperEntries.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperEntries.desc"
+                    },
+                    "default": "limited",
+                    "options": [
+                        {
+                            "value": "all",
+                            "label": {
+                                "$t": "settings.helperEntries.all"
+                            }
+                        },
+                        {
+                            "value": "limited",
+                            "label": {
+                                "$t": "settings.helperEntries.limited"
+                            }
+                        }
+                    ],
+                    "when": "config.default_helperEnabled"
+                },
+                {
+                    "key": "default_helperEntryLimit",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.helperEntryLimit.label"
+                    },
+                    "description": {
+                        "$t": "settings.helperEntryLimit.desc"
+                    },
+                    "min": 5,
+                    "max": 400,
+                    "step": 5,
+                    "default": 20,
+                    "when": "config.default_helperEnabled && config.default_helperEntriesMode == 'limited'"
+                },
+                {
+                    "type": "info",
+                    "text": {
+                        "$t": "settings.header.injection"
+                    },
+                    "icon": "info"
+                },
+                {
+                    "key": "injectionMode",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.injectionMode.label"
+                    },
+                    "description": {
+                        "$t": "settings.injectionMode.desc"
+                    },
+                    "default": "ltm",
+                    "options": [
+                        {
+                            "value": "ltm",
+                            "label": {
+                                "$t": "settings.injectionMode.ltm"
+                            }
+                        },
+                        {
+                            "value": "native",
+                            "label": {
+                                "$t": "settings.injectionMode.native"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "includeTags",
+                    "type": "switch",
+                    "label": {
+                        "$t": "settings.includeTags.label"
+                    },
+                    "description": {
+                        "$t": "settings.includeTags.desc"
+                    },
+                    "default": true
+                },
+                {
+                    "key": "injectionPosition",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.injectionPosition.label"
+                    },
+                    "default": "afterChatHistory",
+                    "when": "config.injectionMode == 'native'",
+                    "options": [
+                        {
+                            "value": "afterChatHistory",
+                            "label": {
+                                "$t": "settings.injectionPosition.afterChatHistory"
+                            }
+                        },
+                        {
+                            "value": "beforeChatHistory",
+                            "label": {
+                                "$t": "settings.injectionPosition.beforeChatHistory"
+                            }
+                        },
+                        {
+                            "value": "afterMainPrompt",
+                            "label": {
+                                "$t": "settings.injectionPosition.afterMainPrompt"
+                            }
+                        },
+                        {
+                            "value": "beforeMainPrompt",
+                            "label": {
+                                "$t": "settings.injectionPosition.beforeMainPrompt"
+                            }
+                        },
+                        {
+                            "value": "atDepth",
+                            "label": {
+                                "$t": "settings.injectionPosition.atDepth"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "injectionDepth",
+                    "type": "slider",
+                    "label": {
+                        "$t": "settings.injectionDepth.label"
+                    },
+                    "description": {
+                        "$t": "settings.injectionDepth.desc"
+                    },
+                    "min": 0,
+                    "max": 20,
+                    "step": 1,
+                    "default": 0,
+                    "when": "config.injectionMode == 'native' && config.injectionPosition == 'atDepth'"
+                },
+                {
+                    "key": "injectionRole",
+                    "type": "select",
+                    "label": {
+                        "$t": "settings.injectionRole.label"
+                    },
+                    "default": "system",
+                    "when": "config.injectionMode == 'native'",
+                    "options": [
+                        {
+                            "value": "system",
+                            "label": {
+                                "$t": "settings.injectionRole.system"
+                            }
+                        },
+                        {
+                            "value": "user",
+                            "label": {
+                                "$t": "settings.injectionRole.user"
+                            }
+                        },
+                        {
+                            "value": "assistant",
+                            "label": {
+                                "$t": "settings.injectionRole.assistant"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
